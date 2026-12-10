@@ -23,7 +23,7 @@ import logging
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import Sequence
+from typing import Any, Sequence
 
 import cv2
 import numpy as np
@@ -51,17 +51,31 @@ class PhysicalStatus(str, Enum):
     UNKNOWN = "unknown"
 
 
+class CameraAngleType(str, Enum):
+    CCTV_OBLIQUE = "cctv_oblique"
+    OPTIMIZED_ANGLE = "optimized_angle"
+
+
 # ---------------------------------------------------------------------------
 # Data classes
 # ---------------------------------------------------------------------------
 
 @dataclass(frozen=True)
+class ProjectedVehicleFootprint:
+    """Ground-plane BEV footprint polygon projected from a 2D vehicle detection."""
+    detection: Detection
+    footprint_bev: ShapelyPolygon
+    centroid_bev: tuple[float, float]
+
+
+@dataclass(frozen=True)
 class SpaceConfig:
     """A single parking space definition in BEV coordinate space."""
     space_id: str           # Backend UUID (synthetic for mock)
-    lot_code: str           # A, B, C, or D
+    lot_code: str           # Area code: B1, B2, B3, B4 (or A, C, D)
     compatibility: SpaceCompatibility
     polygon_bev: list[tuple[float, float]]  # vertices in BEV pixels
+    slot_number: str = ""
     _shapely: ShapelyPolygon = field(init=False, repr=False, compare=False)
 
     def __post_init__(self) -> None:
@@ -82,6 +96,10 @@ class SpaceConfig:
 
     def contains_point(self, x: float, y: float) -> bool:
         return self._shapely.contains(Point(x, y))
+
+    @property
+    def shapely_polygon(self) -> ShapelyPolygon:
+        return self._shapely
 
     @property
     def area_px(self) -> float:
@@ -113,6 +131,9 @@ class PolygonMap:
     src_points: np.ndarray                  # (N, 2) in original image
     dst_points: np.ndarray                  # (N, 2) in BEV image
     spaces: list[SpaceConfig]
+    camera_angle_type: CameraAngleType = CameraAngleType.OPTIMIZED_ANGLE
+    ground_anchors: list[dict[str, Any]] = field(default_factory=list)
+    raw_config: dict[str, Any] = field(default_factory=dict, repr=False)
 
     # ------------------------------------------------------------------
     # Factory
@@ -156,7 +177,11 @@ class PolygonMap:
                 lot_code=sp["lot_code"],
                 compatibility=compat,
                 polygon_bev=[tuple(pt) for pt in sp["polygon_bev"]],  # type: ignore[misc]
+                slot_number=str(sp.get("slot_number", sp.get("slot_id", ""))),
             ))
+
+        angle_raw = data.get("camera_angle_type", CameraAngleType.OPTIMIZED_ANGLE.value)
+        angle_type = CameraAngleType(angle_raw)
 
         return cls(
             camera_id=data["camera_id"],
@@ -167,32 +192,101 @@ class PolygonMap:
             src_points=np.array(data["src_points"], dtype=np.float64),
             dst_points=np.array(data["dst_points"], dtype=np.float64),
             spaces=spaces,
+            camera_angle_type=angle_type,
+            ground_anchors=list(data.get("ground_anchors", [])),
+            raw_config=data,
         )
 
     # ------------------------------------------------------------------
-    # Warping
+    # Warping & Inverse / Footprint Projections
     # ------------------------------------------------------------------
 
-    def warp_to_bev(self, image: np.ndarray) -> np.ndarray:
+    def warp_to_bev(self, image: np.ndarray, homography: np.ndarray | None = None) -> np.ndarray:
         """Apply perspective warp to produce a bird's-eye view image."""
         bev_w, bev_h = self.bev_canvas_size
+        H = self.homography_matrix if homography is None else homography
         return cv2.warpPerspective(
             image,
-            self.homography_matrix,
+            H,
             (bev_w, bev_h),
             flags=cv2.INTER_LINEAR,
             borderMode=cv2.BORDER_CONSTANT,
             borderValue=0,
         )
 
-    def project_point_to_bev(self, x: float, y: float) -> tuple[float, float]:
+    def project_point_to_bev(
+        self,
+        x: float,
+        y: float,
+        homography: np.ndarray | None = None,
+    ) -> tuple[float, float]:
         """
         Project a single (x, y) point from original image coords into BEV coords
         using the homography matrix H.
         """
+        H = self.homography_matrix if homography is None else homography
         pt = np.array([[[x, y]]], dtype=np.float64)
-        bev_pt = cv2.perspectiveTransform(pt, self.homography_matrix)
+        bev_pt = cv2.perspectiveTransform(pt, H)
         return float(bev_pt[0, 0, 0]), float(bev_pt[0, 0, 1])
+
+    def project_bev_point_to_image(
+        self,
+        bx: float,
+        by: float,
+        homography: np.ndarray | None = None,
+    ) -> tuple[float, float]:
+        """Project a single BEV coordinate (bx, by) back into image pixels via H⁻¹."""
+        H = self.homography_matrix if homography is None else homography
+        H_inv = np.linalg.inv(H)
+        pt = np.array([[[bx, by]]], dtype=np.float64)
+        img_pt = cv2.perspectiveTransform(pt, H_inv)
+        return float(img_pt[0, 0, 0]), float(img_pt[0, 0, 1])
+
+    def project_bev_poly_to_image(
+        self,
+        poly_bev: Sequence[tuple[float, float]],
+        homography: np.ndarray | None = None,
+    ) -> list[tuple[float, float]]:
+        """Project a BEV polygon back into image pixels via H⁻¹."""
+        H = self.homography_matrix if homography is None else homography
+        H_inv = np.linalg.inv(H)
+        arr = np.array([[list(p)] for p in poly_bev], dtype=np.float64)
+        pts = cv2.perspectiveTransform(arr, H_inv)[:, 0, :]
+        return [(float(px), float(py)) for px, py in pts]
+
+    def project_detection_footprint(
+        self,
+        det: Detection,
+        ground_fraction: float | None = None,
+        homography: np.ndarray | None = None,
+    ) -> ProjectedVehicleFootprint:
+        """
+        Project the ground-contact tyre strip of a 2D detection box into BEV space.
+        Uses the lower strip of the bbox (default 0.35 on oblique CCTV, 0.65 on steep views)
+        so roof smear above the ground plane does not shift the footprint into far stalls.
+        """
+        frac = (
+            ground_fraction
+            if ground_fraction is not None
+            else (0.35 if self.camera_angle_type == CameraAngleType.CCTV_OBLIQUE else 0.65)
+        )
+        frac = float(max(0.15, min(1.0, frac)))
+        y_top = det.y2 - frac * det.height
+        img_quad = np.array(
+            [[[det.x1, y_top]], [[det.x2, y_top]], [[det.x2, det.y2]], [[det.x1, det.y2]]],
+            dtype=np.float64,
+        )
+        H = self.homography_matrix if homography is None else homography
+        bev_pts = cv2.perspectiveTransform(img_quad, H)[:, 0, :]
+        poly = ShapelyPolygon([(float(p[0]), float(p[1])) for p in bev_pts])
+        if not poly.is_valid:
+            poly = poly.buffer(0)
+        c = poly.centroid
+        return ProjectedVehicleFootprint(
+            detection=det,
+            footprint_bev=poly,
+            centroid_bev=(float(c.x), float(c.y)),
+        )
 
     def project_detections_to_bev(
         self, detections: Sequence[Detection]

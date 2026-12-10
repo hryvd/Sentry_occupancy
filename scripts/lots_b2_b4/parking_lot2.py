@@ -124,30 +124,34 @@ def fit_camera(w: int = REF_WIDTH, h: int = REF_HEIGHT) -> TopViewB4:
 
 
 def _build_prior_slots():
-    """Back-project the 27 calibrated Lot B4 bay centers to (2048, 1536) anchor points."""
+    """Back-project the 27 calibrated SENTRY Lot B4 bay centers (L1-L8, R1-R10, M1-M9) to (2048, 1536)."""
     Hi = np.linalg.inv(_REF_H_M)
     centers_m = []
     meta = []
 
-    for k in range(8):
+    # SENTRY 3.svg numbers bottom (near camera) = 1 -> top (far) = N
+    for idx_s in range(8):
+        k = 7 - idx_s
         y0 = 9.0 + 2.4 * k
         centers_m.append([6.8, y0 + 1.2])
-        meta.append((f"L{k + 1}", "left", "confirmed", f"Lot B4 left bay L{k + 1}"))
+        meta.append((f"L{idx_s + 1}", "left", "confirmed", f"SENTRY B4 left bay L{idx_s + 1}"))
 
     th = np.radians(-10.0)
     vec = np.array([np.cos(th), np.sin(th)]) * 5.0
-    for k in range(10):
+    for idx_s in range(10):
+        k = 9 - idx_s
         y0, y1 = 3.4 + 2.4 * k, 5.8 + 2.4 * k
         pt1 = np.array([14.0 + 0.045 * (y0 - 5.8), y0])
         pt2 = np.array([14.0 + 0.045 * (y1 - 5.8), y1])
         c = np.mean([pt1, pt2, pt2 + vec, pt1 + vec], axis=0)
         centers_m.append(c.tolist())
-        meta.append((f"R{k + 1}", "right", "confirmed", f"Lot B4 right angled bay R{k + 1}"))
+        meta.append((f"R{idx_s + 1}", "right", "confirmed", f"SENTRY B4 right angled bay R{idx_s + 1}"))
 
-    for k in range(9):
+    for idx_s in range(9):
+        k = 8 - idx_s
         y0 = 20.01 + 0.82 * k
         centers_m.append([3.05, y0 + 0.41])
-        meta.append((f"MB{k + 1}", "moto", "confirmed", f"Lot B4 motorcycle bay MB{k + 1}"))
+        meta.append((f"M{idx_s + 1}", "moto", "confirmed", f"SENTRY B4 motorcycle bay M{idx_s + 1}"))
 
     pts_m = np.asarray(centers_m, dtype=np.float32).reshape(-1, 1, 2)
     pts_px = cv2.perspectiveTransform(pts_m, Hi)[:, 0, :]

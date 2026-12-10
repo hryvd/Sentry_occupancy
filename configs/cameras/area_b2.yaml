@@ -1,10 +1,10 @@
-# Lot B2 Camera Configuration (22-Bay 4-Model Optimization)
+# Lot B2 Camera Configuration (27-Bay SENTRY STEER Hub Layout: L1-L11, M1-M5, R1-R11)
 # Uses pinhole pure-rotation homography calibrated at 2048x1536 resolution.
 
 camera_id: cam-area-b2-01
-lot_code: B
+lot_code: B2
 device_id: occupancy-area-b2-01
-model_version: sentry-4model-b2-b4-v1
+model_version: sentry-4model-yolo-priority-v2
 
 # Camera source left empty so --still / --folder / --video / local runner supplies input
 source: ""
@@ -12,7 +12,7 @@ source: ""
 # Must match Area B2 calibration resolution in configs/polygons/area_b2.json
 reference_resolution: [2048, 1536]
 
-# Path to Lot B2 22-bay polygon & homography config (relative to module root)
+# Path to Lot B2 27-bay polygon & homography config (relative to module root)
 polygon_config: configs/polygons/area_b2.json
 
 # Dual-model ONNX weights live in models/ (gitignored) and are cached by scripts/lots_b2_b4/fusion_4model.py

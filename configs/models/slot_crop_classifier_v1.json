@@ -1,0 +1,34 @@
+{
+  "version": "slot-crop-clf-yolo-basis-v1",
+  "feature_names": [
+    "m3_yolo",
+    "m1_geom",
+    "m4_bev",
+    "yolo_nonzero",
+    "is_moto_slot",
+    "trunc_flag",
+    "ref_1_minus_ncc",
+    "ref_chroma_delta",
+    "ref_edge_delta",
+    "crop_grad_norm",
+    "crop_sat_std",
+    "crop_int_cv"
+  ],
+  "weights": [
+    0.987723,
+    0.597725,
+    0.617513,
+    1.639029,
+    0.848977,
+    0.368762,
+    3.576625,
+    1.529271,
+    0.47765,
+    -0.249908,
+    -0.465552,
+    1.158908
+  ],
+  "bias": -3.594458,
+  "min_reviewed_frames_for_camera_head": 200,
+  "camera_heads": {}
+}

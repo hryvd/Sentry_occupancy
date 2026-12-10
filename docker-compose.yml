@@ -1,0 +1,31 @@
+services:
+  sentry-parking:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sentry-parking-studio:latest
+    container_name: sentry-parking-studio
+    restart: unless-stopped
+    ports:
+      - "${SENTRY_PORT:-8080}:8080"
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      SENTRY_SERVER_MODE: "1"
+      SENTRY_HOST: "0.0.0.0"
+      SENTRY_PORT: "8080"
+      BACKEND_MODE: "${BACKEND_MODE:-mock}"
+      SENTRY_UPLOAD_TOKEN: "${SENTRY_UPLOAD_TOKEN:-}"
+      BACKEND_API_BASE_URL: "${BACKEND_API_BASE_URL:-}"
+    volumes:
+      - ./configs:/app/configs
+      - ./outputs:/app/outputs
+      - ./data/captured_cctv:/app/data/captured_cctv
+      - ../../CCTV CAMERAS/BatSU-Parking CCTV:/app/bundled_cctv:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

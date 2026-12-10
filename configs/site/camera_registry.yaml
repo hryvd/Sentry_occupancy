@@ -1,0 +1,189 @@
+schema_version: 1.0.0
+contract_reference: CANDIDATE-2026-10-30.2
+feature_flags:
+  multi_camera_enabled: false
+  emit_per_camera_producer_id: false
+  emit_unknown_on_sustained_unreadable: false
+  report_cone_blocked_status: false
+  emit_occupant_type: false
+cameras:
+- dataset_name: B1_CAMERA1
+  camera_id: cam-area-b1-01
+  producer_id: occupancy-area-b1-01
+  lot_level_producer_id: occupancy-area-b1-01
+  lot_code: B1
+  resolution:
+  - 1920
+  - 1200
+  yaml_config: configs/cameras/cctv/cam_area_b1_01.yaml
+  polygon_config: configs/polygons/cctv/cam_area_b1_01.json
+  calibration_version: cctv-b1-cam01-v2
+  token_env_primary: SENTRY_DEVICE_TOKEN_B1_01
+  token_env_fallback: SENTRY_DEVICE_TOKEN_B1
+  osd_reported_capacity: 8
+  osd_label: Camera 01
+  dataset_frames:
+    empty_parking: BatSU-Parking CCTV/empty-parking/B1_CAMERA1.jpeg
+    with_vehicle: BatSU-Parking CCTV/with-vehicle/B1_CAMERA1.jpeg
+- dataset_name: B1_CAMERA2
+  camera_id: cam-area-b1-02
+  producer_id: occupancy-area-b1-02
+  lot_level_producer_id: occupancy-area-b1-01
+  lot_code: B1
+  resolution:
+  - 1920
+  - 1200
+  yaml_config: configs/cameras/cctv/cam_area_b1_02.yaml
+  polygon_config: configs/polygons/cctv/cam_area_b1_02.json
+  calibration_version: cctv-b1-cam02-v2
+  token_env_primary: SENTRY_DEVICE_TOKEN_B1_02
+  token_env_fallback: SENTRY_DEVICE_TOKEN_B1
+  osd_reported_capacity: 5
+  osd_label: Camera 01
+  dataset_frames:
+    empty_parking: BatSU-Parking CCTV/empty-parking/B1_CAMERA2.jpeg
+    with_vehicle: BatSU-Parking CCTV/with-vehicle/B1_CAMERA2.jpeg
+- dataset_name: B1_CAMERA3
+  camera_id: cam-area-b1-03
+  producer_id: occupancy-area-b1-03
+  lot_level_producer_id: occupancy-area-b1-01
+  lot_code: B1
+  resolution:
+  - 1920
+  - 1200
+  yaml_config: configs/cameras/cctv/cam_area_b1_03.yaml
+  polygon_config: configs/polygons/cctv/cam_area_b1_03.json
+  calibration_version: cctv-b1-cam03-v2
+  token_env_primary: SENTRY_DEVICE_TOKEN_B1_03
+  token_env_fallback: SENTRY_DEVICE_TOKEN_B1
+  osd_reported_capacity: 11
+  osd_label: Camera 01
+  dataset_frames:
+    empty_parking: BatSU-Parking CCTV/empty-parking/B1_CAMERA3.jpeg
+    with_vehicle: BatSU-Parking CCTV/with-vehicle/B1_CAMERA3.jpeg
+- dataset_name: B1_CAMERA4
+  camera_id: cam-area-b1-04
+  producer_id: occupancy-area-b1-04
+  lot_level_producer_id: occupancy-area-b1-01
+  lot_code: B1
+  resolution:
+  - 1920
+  - 1200
+  yaml_config: configs/cameras/cctv/cam_area_b1_04.yaml
+  polygon_config: configs/polygons/cctv/cam_area_b1_04.json
+  calibration_version: cctv-b1-cam04-v2
+  token_env_primary: SENTRY_DEVICE_TOKEN_B1_04
+  token_env_fallback: SENTRY_DEVICE_TOKEN_B1
+  osd_reported_capacity: 12
+  osd_label: Camera 01
+  dataset_frames:
+    empty_parking: BatSU-Parking CCTV/empty-parking/B1_CAMERA4.jpeg
+    with_vehicle: BatSU-Parking CCTV/with-vehicle/B1_CAMERA4.jpeg
+- dataset_name: B2_CAMERA1
+  camera_id: cam-area-b2-01
+  producer_id: occupancy-area-b2-01
+  lot_level_producer_id: occupancy-area-b2-01
+  lot_code: B2
+  resolution:
+  - 1920
+  - 1200
+  yaml_config: configs/cameras/cctv/cam_area_b2_01.yaml
+  polygon_config: configs/polygons/cctv/cam_area_b2_01.json
+  calibration_version: cctv-b2-cam01-v3
+  token_env_primary: SENTRY_DEVICE_TOKEN_B2_01
+  token_env_fallback: SENTRY_DEVICE_TOKEN_B2
+  osd_reported_capacity: 12
+  osd_label: Camera 01
+  dataset_frames:
+    empty_parking: BatSU-Parking CCTV/empty-parking/B2_CAMERA1.jpeg
+    with_vehicle: BatSU-Parking CCTV/with-vehicle/B2_CAMERA1.jpeg
+- dataset_name: B2_CAMERA2
+  camera_id: cam-area-b2-02
+  producer_id: occupancy-area-b2-02
+  lot_level_producer_id: occupancy-area-b2-01
+  lot_code: B2
+  resolution:
+  - 1920
+  - 1080
+  yaml_config: configs/cameras/cctv/cam_area_b2_02.yaml
+  polygon_config: configs/polygons/cctv/cam_area_b2_02.json
+  calibration_version: cctv-b2-cam02-v9
+  token_env_primary: SENTRY_DEVICE_TOKEN_B2_02
+  token_env_fallback: SENTRY_DEVICE_TOKEN_B2
+  osd_reported_capacity: 9
+  osd_label: Steer Hub 1
+  dataset_frames:
+    empty_parking: BatSU-Parking CCTV/empty-parking/B2_CAMERA2.jpeg
+    with_vehicle: BatSU-Parking CCTV/with-vehicle/B2_CAMERA2.jpeg
+- dataset_name: B3_CAMERA1
+  camera_id: cam-area-b3-01
+  producer_id: occupancy-area-b3-01
+  lot_level_producer_id: occupancy-area-b3-01
+  lot_code: B3
+  resolution:
+  - 1920
+  - 1200
+  yaml_config: configs/cameras/cctv/cam_area_b3_01.yaml
+  polygon_config: configs/polygons/cctv/cam_area_b3_01.json
+  calibration_version: cctv-b3-cam01-v2
+  token_env_primary: SENTRY_DEVICE_TOKEN_B3_01
+  token_env_fallback: SENTRY_DEVICE_TOKEN_B3
+  osd_reported_capacity: 13
+  osd_label: Camera 01
+  dataset_frames:
+    empty_parking: BatSU-Parking CCTV/empty-parking/B3_CAMERA1.jpeg
+    with_vehicle: BatSU-Parking CCTV/with-vehicle/B3_CAMERA1.jpeg
+- dataset_name: B3_CAMERA2
+  camera_id: cam-area-b3-02
+  producer_id: occupancy-area-b3-02
+  lot_level_producer_id: occupancy-area-b3-01
+  lot_code: B3
+  resolution:
+  - 1920
+  - 1200
+  yaml_config: configs/cameras/cctv/cam_area_b3_02.yaml
+  polygon_config: configs/polygons/cctv/cam_area_b3_02.json
+  calibration_version: cctv-b3-cam02-v2
+  token_env_primary: SENTRY_DEVICE_TOKEN_B3_02
+  token_env_fallback: SENTRY_DEVICE_TOKEN_B3
+  osd_reported_capacity: 10
+  osd_label: Camera 01
+  dataset_frames:
+    empty_parking: BatSU-Parking CCTV/empty-parking/B3_CAMERA2.jpeg
+    with_vehicle: BatSU-Parking CCTV/with-vehicle/B3_CAMERA2.jpeg
+- dataset_name: B4_CAMERA1
+  camera_id: cam-area-b4-01
+  producer_id: occupancy-area-b4-01
+  lot_level_producer_id: occupancy-area-b4-01
+  lot_code: B4
+  resolution:
+  - 1920
+  - 1200
+  yaml_config: configs/cameras/cctv/cam_area_b4_01.yaml
+  polygon_config: configs/polygons/cctv/cam_area_b4_01.json
+  calibration_version: cctv-b4-cam01-v2
+  token_env_primary: SENTRY_DEVICE_TOKEN_B4_01
+  token_env_fallback: SENTRY_DEVICE_TOKEN_B4
+  osd_reported_capacity: 9
+  osd_label: Camera 01
+  dataset_frames:
+    empty_parking: BatSU-Parking CCTV/empty-parking/B4_CAMERA1.jpeg
+    with_vehicle: BatSU-Parking CCTV/with-vehicle/B4_CAMERA1.jpeg
+- dataset_name: B4_CAMERA2
+  camera_id: cam-area-b4-02
+  producer_id: occupancy-area-b4-02
+  lot_level_producer_id: occupancy-area-b4-01
+  lot_code: B4
+  resolution:
+  - 1920
+  - 1200
+  yaml_config: configs/cameras/cctv/cam_area_b4_02.yaml
+  polygon_config: configs/polygons/cctv/cam_area_b4_02.json
+  calibration_version: cctv-b4-cam02-v2
+  token_env_primary: SENTRY_DEVICE_TOKEN_B4_02
+  token_env_fallback: SENTRY_DEVICE_TOKEN_B4
+  osd_reported_capacity: 10
+  osd_label: Camera 01
+  dataset_frames:
+    empty_parking: BatSU-Parking CCTV/empty-parking/B4_CAMERA2.jpeg
+    with_vehicle: BatSU-Parking CCTV/with-vehicle/B4_CAMERA2.jpeg

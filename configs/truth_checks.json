@@ -1,0 +1,2574 @@
+{
+  "max_abs_bias": 0.15,
+  "slot_biases": {
+    "B2:L1": 0.0111,
+    "B2:L10": 0.024,
+    "B2:L2": -0.0634,
+    "B2:L3": 0.15,
+    "B2:L4": -0.0611,
+    "B2:L5": 0.0123,
+    "B2:L6": 0.0233,
+    "B2:L7": 0.076,
+    "B2:L8": 0.1212,
+    "B2:L9": 0.0225,
+    "B2:M1": 0.0101,
+    "B2:M2": 0.0069,
+    "B2:M3": 0.0282,
+    "B2:M4": 0.15,
+    "B2:M5": -0.15,
+    "B2:R1": 0.0073,
+    "B2:R10": 0.0318,
+    "B2:R11": 0.0924,
+    "B2:R2": 0.0212,
+    "B2:R3": 0.15,
+    "B2:R4": 0.15,
+    "B2:R5": 0.0278,
+    "B2:R6": 0.0166,
+    "B2:R7": 0.0073,
+    "B2:R8": 0.0186,
+    "B2:R9": 0.0164
+  },
+  "history": [
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "predicted_prob": 0.9873,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0009
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9813,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0013
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.4959,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.0347
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.8991,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0071
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9837,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0011
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "predicted_prob": 0.9913,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0006
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9835,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0012
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9892,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0008
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9829,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0012
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R11",
+      "predicted_prob": 0.8899,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0077
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9845,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0011
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.7503,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0175
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "predicted_prob": 0.2021,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0559
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "predicted_prob": 0.9705,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0021
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9752,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0017
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "predicted_prob": 0.1681,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0582
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M5",
+      "predicted_prob": 0.9914,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.0694
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.6712,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.023
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "predicted_prob": 0.9873,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0018
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9813,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0026
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.4959,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.0694
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.8991,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0142
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9837,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0022
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "predicted_prob": 0.9913,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0012
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9835,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0024
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9892,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0016
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9829,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0024
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R11",
+      "predicted_prob": 0.8899,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0154
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9845,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0022
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.7503,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.035
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "predicted_prob": 0.2021,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.1118
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "predicted_prob": 0.9705,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0042
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9752,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0034
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "predicted_prob": 0.1681,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.1164
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M5",
+      "predicted_prob": 0.9914,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.1388
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.6712,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.046
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "predicted_prob": 0.9873,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0027
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9813,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0039
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.4959,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.1041
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.8991,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0213
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9837,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0033
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "predicted_prob": 0.9913,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0018
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9835,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0036
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9892,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0024
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9829,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0036
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R11",
+      "predicted_prob": 0.8899,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0231
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9845,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0033
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.7503,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0525
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "predicted_prob": 0.2021,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "predicted_prob": 0.9705,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0063
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9752,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0051
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "predicted_prob": 0.1681,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M5",
+      "predicted_prob": 0.9914,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.6712,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.069
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "predicted_prob": 0.9873,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0036
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9813,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0052
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.4959,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.1388
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.8991,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0284
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9837,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0044
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "predicted_prob": 0.9913,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0024
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9835,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0048
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9892,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0032
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9829,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0048
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R11",
+      "predicted_prob": 0.8899,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0308
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9845,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0044
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.7503,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.07
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "predicted_prob": 0.2021,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "predicted_prob": 0.9705,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0084
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9752,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0068
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "predicted_prob": 0.1681,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M5",
+      "predicted_prob": 0.9914,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.6712,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.092
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "predicted_prob": 0.9873,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0045
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9813,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0065
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.4959,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.8991,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0355
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9837,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0055
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "predicted_prob": 0.9913,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.003
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9835,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.006
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9892,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.004
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9829,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.006
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R11",
+      "predicted_prob": 0.8899,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0385
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9845,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0055
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.7503,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0875
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "predicted_prob": 0.2021,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "predicted_prob": 0.9705,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0105
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9752,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0085
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "predicted_prob": 0.1681,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M5",
+      "predicted_prob": 0.9914,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.6712,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.115
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "predicted_prob": 0.9873,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0054
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9813,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0078
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.4959,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.8991,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0426
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9837,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0066
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "predicted_prob": 0.9913,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0036
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9835,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0072
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9892,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0048
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9829,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0072
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R11",
+      "predicted_prob": 0.8899,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0462
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9845,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0066
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.7503,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.105
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "predicted_prob": 0.2021,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "predicted_prob": 0.9705,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0126
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9752,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0102
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "predicted_prob": 0.1681,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M5",
+      "predicted_prob": 0.9914,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.6712,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.138
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "predicted_prob": 0.9873,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0063
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9813,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0091
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.3459,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.8991,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0497
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9837,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0077
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "predicted_prob": 0.9913,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0042
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9835,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0084
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9892,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0056
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9829,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0084
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R11",
+      "predicted_prob": 0.8899,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0539
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9845,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0077
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.8553,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.1151
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "predicted_prob": 0.3521,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "predicted_prob": 0.9705,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0147
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9752,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0119
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "predicted_prob": 0.3181,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M5",
+      "predicted_prob": 0.9914,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.8092,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "predicted_prob": 0.9873,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0072
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9813,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0104
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.3459,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.8991,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0568
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9837,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0088
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "predicted_prob": 0.9913,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0048
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9835,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0096
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9892,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0064
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9829,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0096
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R11",
+      "predicted_prob": 0.8899,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0616
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9845,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0088
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.8553,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.1252
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "predicted_prob": 0.3521,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "predicted_prob": 0.9705,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0168
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9752,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0136
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "predicted_prob": 0.3181,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M5",
+      "predicted_prob": 0.9914,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.8092,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "predicted_prob": 0.9873,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0081
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9813,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0117
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.3459,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.8991,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0639
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9837,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0099
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "predicted_prob": 0.9913,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0054
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9835,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0108
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9892,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0072
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9829,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0108
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R11",
+      "predicted_prob": 0.8899,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0693
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9845,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0099
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.8553,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.1353
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "predicted_prob": 0.3521,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "predicted_prob": 0.9705,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0189
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9752,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0153
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "predicted_prob": 0.3181,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M5",
+      "predicted_prob": 0.9914,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.8092,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "predicted_prob": 0.9873,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.009
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9813,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.013
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.3459,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.8991,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.071
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9837,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.011
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "predicted_prob": 0.9913,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.006
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9835,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.012
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9892,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.008
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9829,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.012
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R11",
+      "predicted_prob": 0.8899,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.077
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9845,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.011
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.8553,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.1454
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "predicted_prob": 0.3521,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "predicted_prob": 0.9705,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.021
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9752,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.017
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "predicted_prob": 0.3181,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M5",
+      "predicted_prob": 0.9914,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.8092,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "predicted_prob": 0.9873,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0099
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9813,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0143
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.3459,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.8991,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0781
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9837,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0121
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "predicted_prob": 0.9913,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0066
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9835,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0132
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9892,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0088
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9829,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0132
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R11",
+      "predicted_prob": 0.8899,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0847
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9845,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0121
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.8553,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "predicted_prob": 0.3521,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "predicted_prob": 0.9705,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0231
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9752,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0187
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "predicted_prob": 0.3181,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M5",
+      "predicted_prob": 0.9914,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.8092,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "predicted_prob": 0.9873,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0108
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9813,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0156
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.3459,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.8991,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0852
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9837,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0132
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "predicted_prob": 0.9913,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0072
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9835,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0144
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9892,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0096
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9829,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0144
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R11",
+      "predicted_prob": 0.8899,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0924
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9845,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0132
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.8553,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "predicted_prob": 0.3521,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "predicted_prob": 0.9705,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0252
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9752,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0204
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "predicted_prob": 0.3181,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M5",
+      "predicted_prob": 0.9914,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.8092,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L1",
+      "predicted_prob": 0.9895,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0007
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L2",
+      "predicted_prob": 0.9899,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0007
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.8212,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L4",
+      "predicted_prob": 0.9896,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0007
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9845,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0143
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.9003,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R6",
+      "predicted_prob": 0.9866,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0009
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R7",
+      "predicted_prob": 0.9886,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0008
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9835,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0156
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9892,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0104
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9829,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0156
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9813,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0169
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.3459,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": -0.1042
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.8991,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0923
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9837,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0143
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M1",
+      "predicted_prob": 0.9905,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0007
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M2",
+      "predicted_prob": 0.9879,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0008
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9752,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0221
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L1",
+      "predicted_prob": 0.9886,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0015
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L2",
+      "predicted_prob": 0.9904,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0014
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.7756,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L4",
+      "predicted_prob": 0.9884,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0015
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9737,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0161
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.9715,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R6",
+      "predicted_prob": 0.9691,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0031
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R7",
+      "predicted_prob": 0.9907,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0015
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9922,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0161
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9851,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0114
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9608,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0183
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9882,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0177
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.5741,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": -0.0744
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.9907,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.093
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9903,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.015
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M1",
+      "predicted_prob": 0.9821,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.002
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M2",
+      "predicted_prob": 0.989,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0016
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9879,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0229
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L1",
+      "predicted_prob": 0.9886,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0023
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L2",
+      "predicted_prob": 0.9904,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0021
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.7756,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L4",
+      "predicted_prob": 0.9884,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0023
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9737,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0179
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.9715,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R6",
+      "predicted_prob": 0.9691,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0053
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R7",
+      "predicted_prob": 0.9907,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0022
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9922,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0166
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9851,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0124
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9608,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.021
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9882,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0185
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.5741,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": -0.0446
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.9907,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0937
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9903,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0157
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M1",
+      "predicted_prob": 0.9821,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0033
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M2",
+      "predicted_prob": 0.989,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0024
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9879,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0237
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L1",
+      "predicted_prob": 0.9886,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0031
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L2",
+      "predicted_prob": 0.9904,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0028
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.7756,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L4",
+      "predicted_prob": 0.9884,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0031
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9737,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0197
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.9715,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R6",
+      "predicted_prob": 0.9691,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0075
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R7",
+      "predicted_prob": 0.9907,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0029
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9922,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0171
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9851,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0134
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9608,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0237
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9882,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0193
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.5741,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": -0.0148
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.9907,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0944
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9903,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0164
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M1",
+      "predicted_prob": 0.9821,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0046
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M2",
+      "predicted_prob": 0.989,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0032
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9879,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0245
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L1",
+      "predicted_prob": 0.9886,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0039
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L2",
+      "predicted_prob": 0.9904,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0035
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.7756,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L4",
+      "predicted_prob": 0.9884,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0039
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9737,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0215
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.9715,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R6",
+      "predicted_prob": 0.9691,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0097
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R7",
+      "predicted_prob": 0.9907,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0036
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9922,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0176
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9851,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0144
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9608,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0264
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9882,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0201
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.5741,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.015
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.9907,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0951
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9903,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0171
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M1",
+      "predicted_prob": 0.9821,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0059
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M2",
+      "predicted_prob": 0.989,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.004
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9879,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0253
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L1",
+      "predicted_prob": 0.9886,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0047
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L2",
+      "predicted_prob": 0.9904,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0042
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.7756,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L4",
+      "predicted_prob": 0.9884,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0047
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9737,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0233
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.9715,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R6",
+      "predicted_prob": 0.9691,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0119
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R7",
+      "predicted_prob": 0.9907,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0043
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9922,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0181
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9851,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0154
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9608,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0291
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9882,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0209
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.5741,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0448
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.9907,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0958
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9903,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0178
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M1",
+      "predicted_prob": 0.9821,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0072
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M2",
+      "predicted_prob": 0.989,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0048
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9879,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0261
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L1",
+      "predicted_prob": 0.9886,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0055
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L2",
+      "predicted_prob": 0.9904,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0049
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.7756,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L4",
+      "predicted_prob": 0.9884,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0055
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.9737,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0251
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.9715,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R6",
+      "predicted_prob": 0.9691,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0141
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R7",
+      "predicted_prob": 0.9907,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.005
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "predicted_prob": 0.9922,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0186
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "predicted_prob": 0.9851,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0164
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "predicted_prob": 0.9608,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0318
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9882,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0217
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.5741,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0746
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.9907,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0965
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.9903,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0185
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M1",
+      "predicted_prob": 0.9821,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0085
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M2",
+      "predicted_prob": 0.989,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0056
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.9879,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0269
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L1",
+      "predicted_prob": 0.9207,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0111
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L2",
+      "predicted_prob": 0.9751,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.0634
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "predicted_prob": 0.7427,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L4",
+      "predicted_prob": 0.9518,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": -0.0611
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "predicted_prob": 0.9786,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0123
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "predicted_prob": 0.9771,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0233
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "predicted_prob": 0.9795,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.076
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "predicted_prob": 0.647,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.1212
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "predicted_prob": 0.943,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0225
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "predicted_prob": 0.7602,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.024
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M1",
+      "predicted_prob": 0.9772,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0101
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M2",
+      "predicted_prob": 0.9819,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0069
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "predicted_prob": 0.981,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0282
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "predicted_prob": 0.9774,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R1",
+      "predicted_prob": 0.8961,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0073
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "predicted_prob": 0.0557,
+      "ground_truth_occupied": false,
+      "new_bounded_bias": 0.0212
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "predicted_prob": 0.9201,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "predicted_prob": 0.983,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.15
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "predicted_prob": 0.9622,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0278
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R6",
+      "predicted_prob": 0.9636,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0166
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R7",
+      "predicted_prob": 0.9669,
+      "ground_truth_occupied": true,
+      "new_bounded_bias": 0.0073
+    }
+  ]
+}

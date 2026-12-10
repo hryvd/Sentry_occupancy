@@ -1,0 +1,16 @@
+# B1_CAMERA4 Camera Configuration (Lot B1 — 20 visible bays)
+# Additive multi-camera config; does not modify configs/cameras/area_b1.yaml
+
+camera_id: cam-area-b1-04
+lot_code: B1
+device_id: occupancy-area-b1-04
+model_version: sentry-4model-yolo-priority-v2
+
+source: ""
+reference_resolution: [1920, 1200]
+polygon_config: configs/polygons/cctv/cam_area_b1_04.json
+model_path: ""
+
+smoothing_consecutive_frames: 2
+freshness_threshold_s: 30.0
+heartbeat_interval_s: 60.0

@@ -1,12 +1,25 @@
 {
   "contract_reference": "CANDIDATE-2026-10-30.2",
   "schema_version": "1.0.0",
-  "generated_from": "outputs/lots_b2_b4/lot_b2_b4_occupancy.csv",
+  "generated_from": "outputs/lots_b2_b4/lot_b1_b2_b3_b4_occupancy.csv",
+  "transport": {
+    "occupancy_mode": "single_post_per_slot",
+    "batch_endpoint": null,
+    "heartbeat_interval_s": 60,
+    "backend_offline_timeout_s": 180
+  },
   "campus_scope": {
-    "lot_group": "B1-B5",
-    "understood_and_calibrated": ["B2", "B4"],
-    "understood_pending_camera_frame": ["B3"],
-    "planned": ["B1", "B5"]
+    "active_calibrated_areas": {
+      "B2": "27 bays (L1-L11, M1-M5 middle parallel, R1-R11; all car_only)",
+      "B3": "23 bays (L1-L10 with L10 = PWD accessible, M1-M4 middle parallel, R1-R9; all car_only)",
+      "B4": "27 bays (L1-L8 car_only, R1-R10 car_only, M1-M9 motorcycle_only)"
+    },
+    "final_table_phase2_camera": {
+      "B1": "50 bays (L1-L21 car_only, R1-R19 car_only, M1-M10 motorcycle_only)"
+    },
+    "unmonitored_overflow": {
+      "B5": "0 slots, 0 cameras"
+    }
   },
   "csv_source_rows_excerpt": [
     {
@@ -19,8 +32,8 @@
       "model_1": 0.9119,
       "model_2": 0.5144,
       "model_3": 0.9466,
-      "model_4": 0.8457,
-      "mean": 0.8261,
+      "model_4": 0.867,
+      "mean": 0.8663,
       "final_state": "occupied",
       "final_id": 1,
       "backend_display_code": "TBD (B-P...)"
@@ -35,26 +48,42 @@
       "model_1": 0.0787,
       "model_2": 0.1186,
       "model_3": 0.0,
-      "model_4": 0.1052,
-      "mean": 0.0822,
+      "model_4": 0.0803,
+      "mean": 0.0558,
       "final_state": "available",
       "final_id": 0,
       "backend_display_code": "TBD (B-P...)"
     },
     {
       "area": "B2",
-      "slot_id": "R7",
-      "zone": "right",
+      "slot_id": "M1",
+      "zone": "middle",
       "compatibility": "car_only",
-      "space_id": "30000000-0000-4000-8000-000000000118",
-      "initial_state": "available",
-      "model_1": 0.918,
-      "model_2": 0.77,
-      "model_3": 0.536,
-      "model_4": 0.8618,
-      "mean": 0.7913,
+      "space_id": "30000000-0000-4000-8000-000000000123",
+      "initial_state": "occupied",
+      "model_1": 0.7137,
+      "model_2": 0.553,
+      "model_3": 0.9395,
+      "model_4": 0.8422,
+      "mean": 0.8281,
       "final_state": "occupied",
       "final_id": 1,
+      "backend_display_code": "TBD (B-P...)"
+    },
+    {
+      "area": "B3",
+      "slot_id": "L10",
+      "zone": "left",
+      "compatibility": "car_only",
+      "space_id": "30000000-0000-4000-8000-000000000310",
+      "initial_state": "available",
+      "model_1": 0.1348,
+      "model_2": 0.3025,
+      "model_3": 0.0,
+      "model_4": 0.1044,
+      "mean": 0.0922,
+      "final_state": "available",
+      "final_id": 0,
       "backend_display_code": "TBD (B-P...)"
     },
     {
@@ -64,27 +93,27 @@
       "compatibility": "car_only",
       "space_id": "30000000-0000-4000-8000-000000000201",
       "initial_state": "occupied",
-      "model_1": 0.9044,
-      "model_2": 0.56,
-      "model_3": 0.79,
-      "model_4": 0.893,
-      "mean": 0.8242,
+      "model_1": 0.7757,
+      "model_2": 0.5272,
+      "model_3": 0.45,
+      "model_4": 0.9024,
+      "mean": 0.6875,
       "final_state": "occupied",
       "final_id": 1,
       "backend_display_code": "TBD (B-P...)"
     },
     {
       "area": "B4",
-      "slot_id": "MB1",
+      "slot_id": "M1",
       "zone": "moto",
       "compatibility": "motorcycle_only",
       "space_id": "30000000-0000-4000-8000-000000000219",
       "initial_state": "occupied",
-      "model_1": 0.7951,
-      "model_2": 0.56,
-      "model_3": 0.75,
-      "model_4": 0.893,
-      "mean": 0.7998,
+      "model_1": 0.9479,
+      "model_2": 0.7218,
+      "model_3": 0.78,
+      "model_4": 0.9024,
+      "mean": 0.8483,
       "final_state": "occupied",
       "final_id": 1,
       "backend_display_code": "TBD (B-P...)"
@@ -92,131 +121,147 @@
   ],
   "slot_id_mapping_examples": [
     {
-      "area": "B2",
+      "lot_code": "B2",
       "local_slot_id": "L1",
       "provisional_space_id": "30000000-0000-4000-8000-000000000101",
       "vehicle_type": "car_only",
-      "backend_code_example": "B-P7AB12CD34"
+      "backend_code_example": "B2-P7AB12CD34"
     },
     {
-      "area": "B2",
-      "local_slot_id": "L3",
-      "provisional_space_id": "30000000-0000-4000-8000-000000000103",
-      "vehicle_type": "car_only"
+      "lot_code": "B2",
+      "local_slot_id": "M1",
+      "provisional_space_id": "30000000-0000-4000-8000-000000000123",
+      "vehicle_type": "car_only",
+      "note": "Middle parallel slot in B2 (M1-M5)"
     },
     {
-      "area": "B2",
-      "local_slot_id": "R7",
-      "provisional_space_id": "30000000-0000-4000-8000-000000000118",
-      "vehicle_type": "car_only"
+      "lot_code": "B3",
+      "local_slot_id": "L10",
+      "provisional_space_id": "30000000-0000-4000-8000-000000000310",
+      "vehicle_type": "car_only",
+      "note": "Accessible PWD bay in B3"
     },
     {
-      "area": "B4",
-      "local_slot_id": "L1",
-      "provisional_space_id": "30000000-0000-4000-8000-000000000201",
-      "vehicle_type": "car_only"
-    },
-    {
-      "area": "B4",
-      "local_slot_id": "MB1",
+      "lot_code": "B4",
+      "local_slot_id": "M1",
       "provisional_space_id": "30000000-0000-4000-8000-000000000219",
-      "vehicle_type": "motorcycle_only"
+      "vehicle_type": "motorcycle_only",
+      "note": "Canonical SENTRY motorcycle slot ID (M1-M9)"
     }
   ],
   "occupancy_observations": [
     {
-      "_example": "B2 L1 (car_only, occupied; CSV mean=0.8261)",
+      "_example": "B2 L1 (car_only, occupied; CSV mean=0.8663 => status certainty 0.8663)",
       "schema_version": "1.0.0",
       "event_id": "11111111-1111-4111-8111-111111111101",
       "event_type": "occupancy_observation",
-      "occurred_at": "2026-11-23T12:00:00Z",
+      "occurred_at": "2026-11-27T00:00:00Z",
       "producer_id": "occupancy-area-b2-01",
       "correlation_id": null,
       "data": {
-        "lot_code": "B",
+        "lot_code": "B2",
         "space_id": "30000000-0000-4000-8000-000000000101",
         "physical_status": "occupied",
-        "confidence": 0.8261,
+        "confidence": 0.8663,
         "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c02",
         "sequence_number": 1,
-        "calibration_version": "area-b2-4model-v1",
-        "model_version": "sentry-4model-b2-b4-v1"
+        "calibration_version": "sentry-b2-slots-v2",
+        "model_version": "sentry-4model-yolo-priority-v2"
       }
     },
     {
-      "_example": "B2 L3 (car_only, available; CSV occupancy mean=0.0822 => status confidence 1 - 0.0822 = 0.9178)",
+      "_example": "B2 L3 (car_only, available; CSV occupancy mean=0.0558 => status certainty 1 - 0.0558 = 0.9442)",
       "schema_version": "1.0.0",
       "event_id": "11111111-1111-4111-8111-111111111102",
       "event_type": "occupancy_observation",
-      "occurred_at": "2026-11-23T12:00:00Z",
+      "occurred_at": "2026-11-27T00:00:00Z",
       "producer_id": "occupancy-area-b2-01",
       "correlation_id": null,
       "data": {
-        "lot_code": "B",
+        "lot_code": "B2",
         "space_id": "30000000-0000-4000-8000-000000000103",
         "physical_status": "available",
-        "confidence": 0.9178,
+        "confidence": 0.9442,
         "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c02",
         "sequence_number": 2,
-        "calibration_version": "area-b2-4model-v1",
-        "model_version": "sentry-4model-b2-b4-v1"
+        "calibration_version": "sentry-b2-slots-v2",
+        "model_version": "sentry-4model-yolo-priority-v2"
       }
     },
     {
-      "_example": "B2 R7 (car_only, far-end stacked slot promoted from initial_state=available to occupied; CSV mean=0.7913)",
+      "_example": "B2 M1 (middle parallel car_only bay, occupied; CSV mean=0.8281)",
       "schema_version": "1.0.0",
       "event_id": "11111111-1111-4111-8111-111111111103",
       "event_type": "occupancy_observation",
-      "occurred_at": "2026-11-23T12:00:00Z",
+      "occurred_at": "2026-11-27T00:00:00Z",
       "producer_id": "occupancy-area-b2-01",
       "correlation_id": null,
       "data": {
-        "lot_code": "B",
-        "space_id": "30000000-0000-4000-8000-000000000118",
+        "lot_code": "B2",
+        "space_id": "30000000-0000-4000-8000-000000000123",
         "physical_status": "occupied",
-        "confidence": 0.7913,
+        "confidence": 0.8281,
         "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c02",
         "sequence_number": 3,
-        "calibration_version": "area-b2-4model-v1",
-        "model_version": "sentry-4model-b2-b4-v1"
+        "calibration_version": "sentry-b2-slots-v2",
+        "model_version": "sentry-4model-yolo-priority-v2"
       }
     },
     {
-      "_example": "B4 L1 (car_only, occupied; CSV mean=0.8242)",
+      "_example": "B3 L10 (accessible PWD car_only bay, available; CSV occupancy mean=0.0922 => status certainty 1 - 0.0922 = 0.9078)",
+      "schema_version": "1.0.0",
+      "event_id": "33333333-1111-4333-8333-333333333310",
+      "event_type": "occupancy_observation",
+      "occurred_at": "2026-11-27T00:00:00Z",
+      "producer_id": "occupancy-area-b3-01",
+      "correlation_id": null,
+      "data": {
+        "lot_code": "B3",
+        "space_id": "30000000-0000-4000-8000-000000000310",
+        "physical_status": "available",
+        "confidence": 0.9078,
+        "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c03",
+        "sequence_number": 1,
+        "calibration_version": "sentry-b3-slots-v2",
+        "model_version": "sentry-4model-yolo-priority-v2"
+      }
+    },
+    {
+      "_example": "B4 L1 (car_only, occupied; CSV mean=0.6875)",
       "schema_version": "1.0.0",
       "event_id": "22222222-2222-4222-8222-222222222201",
       "event_type": "occupancy_observation",
-      "occurred_at": "2026-11-23T12:00:00Z",
+      "occurred_at": "2026-11-27T00:00:00Z",
       "producer_id": "occupancy-area-b4-01",
       "correlation_id": null,
       "data": {
-        "lot_code": "B",
+        "lot_code": "B4",
         "space_id": "30000000-0000-4000-8000-000000000201",
         "physical_status": "occupied",
-        "confidence": 0.8242,
+        "confidence": 0.6875,
         "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c04",
         "sequence_number": 1,
-        "calibration_version": "area-b4-4model-v1",
-        "model_version": "sentry-4model-b2-b4-v1"
+        "calibration_version": "sentry-b4-slots-v2",
+        "model_version": "sentry-4model-yolo-priority-v2"
       }
     },
     {
-      "_example": "B4 MB1 (motorcycle_only bay, occupied; CSV mean=0.7998)",
+      "_example": "B4 M1 (motorcycle_only bay, occupied; CSV mean=0.8483)",
       "schema_version": "1.0.0",
       "event_id": "22222222-2222-4222-8222-222222222202",
       "event_type": "occupancy_observation",
-      "occurred_at": "2026-11-23T12:00:00Z",
+      "occurred_at": "2026-11-27T00:00:00Z",
       "producer_id": "occupancy-area-b4-01",
       "correlation_id": null,
       "data": {
-        "lot_code": "B",
+        "lot_code": "B4",
         "space_id": "30000000-0000-4000-8000-000000000219",
         "physical_status": "occupied",
-        "confidence": 0.7998,
+        "confidence": 0.8483,
         "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c04",
         "sequence_number": 2,
-        "calibration_version": "area-b4-4model-v1",
-        "model_version": "sentry-4model-b2-b4-v1"
+        "calibration_version": "sentry-b4-slots-v2",
+        "model_version": "sentry-4model-yolo-priority-v2"
       }
     },
     {
@@ -224,46 +269,133 @@
       "schema_version": "1.0.0",
       "event_id": "11111111-1111-4111-8111-111111111104",
       "event_type": "occupancy_observation",
-      "occurred_at": "2026-11-23T12:00:35Z",
+      "occurred_at": "2026-11-27T00:00:35Z",
       "producer_id": "occupancy-area-b2-01",
       "correlation_id": null,
       "data": {
-        "lot_code": "B",
+        "lot_code": "B2",
         "space_id": "30000000-0000-4000-8000-000000000101",
         "physical_status": "unknown",
         "confidence": null,
         "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c02",
         "sequence_number": 4,
-        "calibration_version": "area-b2-4model-v1",
-        "model_version": "sentry-4model-b2-b4-v1"
+        "calibration_version": "sentry-b2-slots-v2",
+        "model_version": "sentry-4model-yolo-priority-v2"
+      }
+    },
+    {
+      "_example": "B1 R1 (multi-camera CCTV v3, car_only, occupied; calibrated P(occ)=0.9312 => certainty 0.9312)",
+      "schema_version": "1.0.0",
+      "event_id": "44444444-1111-4444-8444-444444444101",
+      "event_type": "occupancy_observation",
+      "occurred_at": "2026-11-27T00:02:00Z",
+      "producer_id": "occupancy-area-b1-01",
+      "correlation_id": null,
+      "data": {
+        "lot_code": "B1",
+        "space_id": "30000000-0000-4000-8000-000000000422",
+        "physical_status": "occupied",
+        "confidence": 0.9312,
+        "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c01",
+        "sequence_number": 1,
+        "calibration_version": "cctv-b1-cam01-v1",
+        "model_version": "sentry-4model-yolo-anchored-v3"
+      }
+    },
+    {
+      "_example": "B1 M7 (uncovered fisheye blind-spot bay => physical_status='unknown', confidence=null)",
+      "schema_version": "1.0.0",
+      "event_id": "44444444-1111-4444-8444-444444444147",
+      "event_type": "occupancy_observation",
+      "occurred_at": "2026-11-27T00:02:00Z",
+      "producer_id": "occupancy-area-b1-01",
+      "correlation_id": null,
+      "data": {
+        "lot_code": "B1",
+        "space_id": "30000000-0000-4000-8000-000000000447",
+        "physical_status": "unknown",
+        "confidence": null,
+        "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c01",
+        "sequence_number": 2,
+        "calibration_version": "cctv-b1-cam01-v1",
+        "model_version": "sentry-4model-yolo-anchored-v3"
+      }
+    },
+    {
+      "_example": "B2 L2 owned by secondary camera cam-area-b2-02 (when CCR-01 emit_per_camera_producer_id=true)",
+      "schema_version": "1.0.0",
+      "event_id": "11111111-2222-4111-8111-111111111202",
+      "event_type": "occupancy_observation",
+      "occurred_at": "2026-11-27T00:02:00Z",
+      "producer_id": "occupancy-area-b2-02",
+      "correlation_id": null,
+      "data": {
+        "lot_code": "B2",
+        "space_id": "30000000-0000-4000-8000-000000000102",
+        "physical_status": "occupied",
+        "confidence": 0.9145,
+        "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c22",
+        "sequence_number": 1,
+        "calibration_version": "cctv-b2-cam02-v1",
+        "model_version": "sentry-4model-yolo-anchored-v3"
       }
     }
   ],
   "device_heartbeats": [
     {
-      "_example": "Area B2 periodic liveness heartbeat (every 60s even when occupancy updates are suppressed due to no significant change)",
+      "_example": "Area B1 periodic liveness heartbeat (every 60s with boot_id, lot_code='B1', and sequence_number)",
+      "schema_version": "1.0.0",
+      "event_id": "33333333-3333-4333-8333-333333333300",
+      "event_type": "device_heartbeat",
+      "occurred_at": "2026-11-27T00:01:00Z",
+      "producer_id": "occupancy-area-b1-01",
+      "correlation_id": null,
+      "data": {
+        "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c01",
+        "lot_code": "B1",
+        "sequence_number": 1
+      }
+    },
+    {
+      "_example": "Area B2 periodic liveness heartbeat (every 60s with boot_id, lot_code='B2', and sequence_number; ~180s backend offline timeout)",
       "schema_version": "1.0.0",
       "event_id": "33333333-3333-4333-8333-333333333301",
       "event_type": "device_heartbeat",
-      "occurred_at": "2026-11-23T12:01:00Z",
+      "occurred_at": "2026-11-27T00:01:00Z",
       "producer_id": "occupancy-area-b2-01",
       "correlation_id": null,
       "data": {
         "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c02",
-        "lot_code": "B"
+        "lot_code": "B2",
+        "sequence_number": 1
+      }
+    },
+    {
+      "_example": "Area B3 periodic liveness heartbeat",
+      "schema_version": "1.0.0",
+      "event_id": "33333333-3333-4333-8333-333333333303",
+      "event_type": "device_heartbeat",
+      "occurred_at": "2026-11-27T00:01:00Z",
+      "producer_id": "occupancy-area-b3-01",
+      "correlation_id": null,
+      "data": {
+        "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c03",
+        "lot_code": "B3",
+        "sequence_number": 1
       }
     },
     {
       "_example": "Area B4 periodic liveness heartbeat",
       "schema_version": "1.0.0",
-      "event_id": "33333333-3333-4333-8333-333333333302",
+      "event_id": "33333333-3333-4333-8333-333333333304",
       "event_type": "device_heartbeat",
-      "occurred_at": "2026-11-23T12:01:00Z",
+      "occurred_at": "2026-11-27T00:01:00Z",
       "producer_id": "occupancy-area-b4-01",
       "correlation_id": null,
       "data": {
         "boot_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c04",
-        "lot_code": "B"
+        "lot_code": "B4",
+        "sequence_number": 1
       }
     }
   ]

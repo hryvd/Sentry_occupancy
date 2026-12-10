@@ -1,0 +1,16 @@
+# Lot B1 Camera Configuration (50-Bay SENTRY CET Layout: L1-L21, R1-R19, M1-M10)
+# Calibrated at 2048x1536 resolution for College of Engineering Technology Parking Area.
+
+camera_id: cam-area-b1-01
+lot_code: B1
+device_id: occupancy-area-b1-01
+model_version: sentry-4model-yolo-priority-v2
+
+source: ""
+reference_resolution: [2048, 1536]
+polygon_config: configs/polygons/area_b1.json
+model_path: ""
+
+smoothing_consecutive_frames: 1
+freshness_threshold_s: 30.0
+heartbeat_interval_s: 60.0

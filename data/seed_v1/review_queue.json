@@ -1,0 +1,266 @@
+[
+  {
+    "frame_id": "empty-parking/B1_CAMERA4",
+    "camera_id": "cam-area-b1-04",
+    "lot_code": "B1",
+    "lighting_slice": "shadow",
+    "primary_occupied_gt": 4,
+    "osd_reading": {
+      "parking_num": null,
+      "used_parking_num": 4,
+      "remain_parking_num": 8,
+      "consistent": false
+    },
+    "reasons": [
+      "hard_scene_hazard"
+    ],
+    "hard_tags": [
+      "traffic_cones_4",
+      "tree_shadow"
+    ]
+  },
+  {
+    "frame_id": "empty-parking/B2_CAMERA2",
+    "camera_id": "cam-area-b2-02",
+    "lot_code": "B2",
+    "lighting_slice": "day",
+    "primary_occupied_gt": 0,
+    "osd_reading": {
+      "parking_num": null,
+      "used_parking_num": null,
+      "remain_parking_num": null,
+      "consistent": false
+    },
+    "reasons": [
+      "hard_scene_hazard"
+    ],
+    "hard_tags": [
+      "traffic_cones_2",
+      "1080p_shifted_osd"
+    ]
+  },
+  {
+    "frame_id": "empty-parking/B3_CAMERA1",
+    "camera_id": "cam-area-b3-01",
+    "lot_code": "B3",
+    "lighting_slice": "day",
+    "primary_occupied_gt": 1,
+    "osd_reading": {
+      "parking_num": 1,
+      "used_parking_num": null,
+      "remain_parking_num": null,
+      "consistent": false
+    },
+    "reasons": [
+      "hard_scene_hazard"
+    ],
+    "hard_tags": [
+      "moto_in_car_bay",
+      "osd_false_zero"
+    ]
+  },
+  {
+    "frame_id": "empty-parking/B3_CAMERA2",
+    "camera_id": "cam-area-b3-02",
+    "lot_code": "B3",
+    "lighting_slice": "shadow",
+    "primary_occupied_gt": 2,
+    "osd_reading": {
+      "parking_num": 10,
+      "used_parking_num": null,
+      "remain_parking_num": 1,
+      "consistent": false
+    },
+    "reasons": [
+      "osd_disagreement(primary_occ=2 vs osd_used=0)",
+      "hard_scene_hazard"
+    ],
+    "hard_tags": [
+      "palm_frond_occlusion_55pct",
+      "moto_in_car_bay",
+      "osd_false_zero"
+    ]
+  },
+  {
+    "frame_id": "with-vehicle/B1_CAMERA1",
+    "camera_id": "cam-area-b1-01",
+    "lot_code": "B1",
+    "lighting_slice": "day",
+    "primary_occupied_gt": 11,
+    "osd_reading": {
+      "parking_num": 8,
+      "used_parking_num": 6,
+      "remain_parking_num": 2,
+      "consistent": true
+    },
+    "reasons": [
+      "osd_disagreement(primary_occ=11 vs osd_used=6)"
+    ],
+    "hard_tags": [
+      "pedestrians_3",
+      "far_tiny_vehicles"
+    ]
+  },
+  {
+    "frame_id": "with-vehicle/B1_CAMERA2",
+    "camera_id": "cam-area-b1-02",
+    "lot_code": "B1",
+    "lighting_slice": "day",
+    "primary_occupied_gt": 13,
+    "osd_reading": {
+      "parking_num": 5,
+      "used_parking_num": null,
+      "remain_parking_num": 0,
+      "consistent": false
+    },
+    "reasons": [
+      "osd_disagreement(primary_occ=13 vs osd_used=5)"
+    ],
+    "hard_tags": [
+      "foreground_truncation",
+      "corner_motorcycles"
+    ]
+  },
+  {
+    "frame_id": "with-vehicle/B1_CAMERA3",
+    "camera_id": "cam-area-b1-03",
+    "lot_code": "B1",
+    "lighting_slice": "night",
+    "primary_occupied_gt": 2,
+    "osd_reading": {
+      "parking_num": 11,
+      "used_parking_num": 2,
+      "remain_parking_num": 9,
+      "consistent": true
+    },
+    "reasons": [
+      "night_low_snr"
+    ],
+    "hard_tags": [
+      "night_dark_rgb_luma18",
+      "no_ir_switch"
+    ]
+  },
+  {
+    "frame_id": "with-vehicle/B1_CAMERA4",
+    "camera_id": "cam-area-b1-04",
+    "lot_code": "B1",
+    "lighting_slice": "shadow",
+    "primary_occupied_gt": 14,
+    "osd_reading": {
+      "parking_num": 12,
+      "used_parking_num": 1,
+      "remain_parking_num": null,
+      "consistent": false
+    },
+    "reasons": [
+      "osd_disagreement(primary_occ=14 vs osd_used=1)"
+    ],
+    "hard_tags": [
+      "dense_moto_cluster",
+      "severe_edge_truncation",
+      "traffic_cone"
+    ]
+  },
+  {
+    "frame_id": "with-vehicle/B2_CAMERA1",
+    "camera_id": "cam-area-b2-01",
+    "lot_code": "B2",
+    "lighting_slice": "day",
+    "primary_occupied_gt": 10,
+    "osd_reading": {
+      "parking_num": 12,
+      "used_parking_num": 7,
+      "remain_parking_num": null,
+      "consistent": false
+    },
+    "reasons": [
+      "osd_disagreement(primary_occ=10 vs osd_used=7)"
+    ],
+    "hard_tags": [
+      "a_frame_barrier",
+      "unpainted_concrete"
+    ]
+  },
+  {
+    "frame_id": "with-vehicle/B2_CAMERA2",
+    "camera_id": "cam-area-b2-02",
+    "lot_code": "B2",
+    "lighting_slice": "shadow",
+    "primary_occupied_gt": 12,
+    "osd_reading": {
+      "parking_num": null,
+      "used_parking_num": null,
+      "remain_parking_num": null,
+      "consistent": false
+    },
+    "reasons": [
+      "osd_disagreement(primary_occ=12 vs osd_used=6)",
+      "hard_scene_hazard"
+    ],
+    "hard_tags": [
+      "traffic_cones_4",
+      "pedestrians_2"
+    ]
+  },
+  {
+    "frame_id": "with-vehicle/B3_CAMERA1",
+    "camera_id": "cam-area-b3-01",
+    "lot_code": "B3",
+    "lighting_slice": "shadow",
+    "primary_occupied_gt": 13,
+    "osd_reading": {
+      "parking_num": 13,
+      "used_parking_num": 1,
+      "remain_parking_num": null,
+      "consistent": false
+    },
+    "reasons": [
+      "osd_disagreement(primary_occ=13 vs osd_used=1)"
+    ],
+    "hard_tags": [
+      "empty_pwd_bay_L10",
+      "perspective_stacking"
+    ]
+  },
+  {
+    "frame_id": "with-vehicle/B4_CAMERA1",
+    "camera_id": "cam-area-b4-01",
+    "lot_code": "B4",
+    "lighting_slice": "day",
+    "primary_occupied_gt": 12,
+    "osd_reading": {
+      "parking_num": 9,
+      "used_parking_num": 7,
+      "remain_parking_num": 2,
+      "consistent": true
+    },
+    "reasons": [
+      "osd_disagreement(primary_occ=12 vs osd_used=7)"
+    ],
+    "hard_tags": [
+      "shadowed_far_motos",
+      "hatched_ramp_cone"
+    ]
+  },
+  {
+    "frame_id": "with-vehicle/B4_CAMERA2",
+    "camera_id": "cam-area-b4-02",
+    "lot_code": "B4",
+    "lighting_slice": "shadow",
+    "primary_occupied_gt": 12,
+    "osd_reading": {
+      "parking_num": 10,
+      "used_parking_num": 4,
+      "remain_parking_num": 6,
+      "consistent": true
+    },
+    "reasons": [
+      "osd_disagreement(primary_occ=12 vs osd_used=4)"
+    ],
+    "hard_tags": [
+      "osd_severe_undercount",
+      "shadowed_curb_motos"
+    ]
+  }
+]

@@ -1,6 +1,12 @@
-# Area B3 — Layout, Slot Knowledge & Monitoring Guide (PROVISIONAL)
+# Area B3 — Layout, Slot Knowledge & Monitoring Guide (SENTRY `2.svg` Canonical: 23 Bays)
 
-Source: one hand-held photo (`ui/samples/area_b3_raw.jpg`, 2576×1932). Assumed to be **B3** (the Q&A doc lists B3 as "awaiting its fixed camera reference frame"). It is **not** the fixed camera frame, so every polygon is a first draft and there is no homography yet.
+> **Canonical SENTRY Update (`2.svg` — Sparta Gym Parking Area):** Area `B3` emits `lot_code: "B3"` and contains **`23` official `car_only` bays**:
+> - **`L1–L10` (`10` left bays, `...0301`–`...0310`):** **`L10` (`...0310`) is the accessible PWD bay (♿)** (empty in the reference photo; replaces the earlier pre-SVG draft label `R10`).
+> - **`M1–M4` (`4` middle parallel bays, `...0311`–`...0314`):** Confirmed parallel centre column (replaces the earlier single draft `C1` + aisle hypotheses).
+> - **`R1–R9` (`9` right bays, `...0315`–`...0323`):** Right-kerb bays.
+> - **Reference baseline (`ui/samples/area_b3_raw.jpg`, 2576×1932):** **`22` occupied · `1` available (`L10` PWD)** -> `22/23` (`95.7%`). Note: the camera angle is still a hand-held reference frame; `B3`'s device API key (`SENTRY_DEVICE_TOKEN_B3`) will be rotated prior to backend integration testing.
+
+Source: hand-held reference photo (`ui/samples/area_b3_raw.jpg`, 2576×1932) aligned to official SENTRY `2.svg` (`sentry_b3_slots.svg`). Polygons will be re-pinned once the fixed RTSP camera frame is captured.
 
 ## 1. What the lot looks like
 
@@ -57,6 +63,6 @@ Caveats: the inference hook is a stub returning the manual baseline; replace it 
 5. Run the 4-model fusion and compare with the manual baseline above.
 6. Get the backend `(area, slot_id) → (space_id, B-P… code)` seed and the API key for `occupancy-area-b3-01`.
 
-## 6. Discrepancy to resolve in B4
+## 6. Resolved B4 Canonical Note
 
-The B4 slot-plan images show **10** motorcycle bays (`MB10` sits apart from `MB1–MB9`, partly out of view) and **4 informal aisle vehicles** (`A1–A4`, total 32 vehicles), while the Q&A doc and `lot2_occupancy.csv` list **27** B4 bays (`MB1–MB9` only). Decide whether `MB10` becomes a 28th bay, and whether the aisle vehicles stay excluded. Also note the zip's `slot_occupancy.py` imports `topview_slots.py` and `parking_lot2.py`, which were not in the zip, so it cannot run as supplied; I did not reuse it.
+Official SENTRY `3.svg` (`ALBERT EINSTEIN BUILDING PARKING AREA`) confirms **27** bays for `B4` (`lot_code: "B4"`): `L1–L8` (`8 car_only`), `R1–R10` (`10 car_only`), and **`M1–M9` (`9 motorcycle_only`)** — retiring the old `MB1–MB9` prefix and excluding informal aisle vehicles.

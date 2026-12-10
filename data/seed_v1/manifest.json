@@ -1,0 +1,638 @@
+{
+  "dataset_version": "batsuparking-seed-v1-0d3122b07e803f74",
+  "seed_frames_count": 20,
+  "slot_instances_count": 350,
+  "occupied_instances": 162,
+  "vacant_instances": 188,
+  "osd_ocr_exact_frame_matches": "7/20",
+  "split_counts": {
+    "train_seed": 16,
+    "val_block": 2,
+    "rehearsal_smoke": 2
+  },
+  "frames": [
+    {
+      "frame_id": "empty-parking/B1_CAMERA1",
+      "dataset_camera": "B1_CAMERA1",
+      "camera_id": "cam-area-b1-01",
+      "lot_code": "B1",
+      "session_block": "2026-11-02_empty-parking",
+      "dataset_split": "train_seed",
+      "lighting_slice": "shadow",
+      "mean_luma": 106.75,
+      "mean_saturation": 39.66,
+      "is_night": false,
+      "dhash_hex": "c590a08c9c69d903",
+      "osd_ocr": {
+        "parking_num": 8,
+        "used_parking_num": 0,
+        "remain_parking_num": 8,
+        "confidence": 0.999,
+        "consistent": true
+      },
+      "osd_verified": {
+        "parking_num": 8,
+        "used_parking_num": 0,
+        "remain_parking_num": 8
+      },
+      "primary_occupied_slots": 0,
+      "total_labeled_slots_in_view": 12,
+      "hard_tags": [
+        "tree_shadow",
+        "sun_glare"
+      ]
+    },
+    {
+      "frame_id": "empty-parking/B1_CAMERA2",
+      "dataset_camera": "B1_CAMERA2",
+      "camera_id": "cam-area-b1-02",
+      "lot_code": "B1",
+      "session_block": "2026-11-02_empty-parking",
+      "dataset_split": "train_seed",
+      "lighting_slice": "shadow",
+      "mean_luma": 113.48,
+      "mean_saturation": 47.61,
+      "is_night": false,
+      "dhash_hex": "d1f0c0c0d0687071",
+      "osd_ocr": {
+        "parking_num": 5,
+        "used_parking_num": 1,
+        "remain_parking_num": null,
+        "confidence": 1.0,
+        "consistent": false
+      },
+      "osd_verified": {
+        "parking_num": 5,
+        "used_parking_num": 1,
+        "remain_parking_num": 4
+      },
+      "primary_occupied_slots": 1,
+      "total_labeled_slots_in_view": 13,
+      "hard_tags": [
+        "long_tree_shadow",
+        "angled_jeepney"
+      ]
+    },
+    {
+      "frame_id": "empty-parking/B1_CAMERA3",
+      "dataset_camera": "B1_CAMERA3",
+      "camera_id": "cam-area-b1-03",
+      "lot_code": "B1",
+      "session_block": "2026-11-02_empty-parking",
+      "dataset_split": "val_block",
+      "lighting_slice": "shadow",
+      "mean_luma": 105.28,
+      "mean_saturation": 40.17,
+      "is_night": false,
+      "dhash_hex": "969efef3faf4f367",
+      "osd_ocr": {
+        "parking_num": 11,
+        "used_parking_num": 0,
+        "remain_parking_num": 11,
+        "confidence": 1.0,
+        "consistent": true
+      },
+      "osd_verified": {
+        "parking_num": 11,
+        "used_parking_num": 0,
+        "remain_parking_num": 11
+      },
+      "primary_occupied_slots": 0,
+      "total_labeled_slots_in_view": 12,
+      "hard_tags": [
+        "harsh_shadow_boundary",
+        "unlisted_pwd_paint"
+      ]
+    },
+    {
+      "frame_id": "empty-parking/B1_CAMERA4",
+      "dataset_camera": "B1_CAMERA4",
+      "camera_id": "cam-area-b1-04",
+      "lot_code": "B1",
+      "session_block": "2026-11-02_empty-parking",
+      "dataset_split": "train_seed",
+      "lighting_slice": "shadow",
+      "mean_luma": 107.44,
+      "mean_saturation": 37.09,
+      "is_night": false,
+      "dhash_hex": "f0d19084c0c0c1e1",
+      "osd_ocr": {
+        "parking_num": null,
+        "used_parking_num": 4,
+        "remain_parking_num": 8,
+        "confidence": 0.786,
+        "consistent": false
+      },
+      "osd_verified": {
+        "parking_num": 12,
+        "used_parking_num": 4,
+        "remain_parking_num": 8
+      },
+      "primary_occupied_slots": 4,
+      "total_labeled_slots_in_view": 20,
+      "hard_tags": [
+        "traffic_cones_4",
+        "tree_shadow"
+      ]
+    },
+    {
+      "frame_id": "empty-parking/B2_CAMERA1",
+      "dataset_camera": "B2_CAMERA1",
+      "camera_id": "cam-area-b2-01",
+      "lot_code": "B2",
+      "session_block": "2026-11-02_empty-parking",
+      "dataset_split": "train_seed",
+      "lighting_slice": "day",
+      "mean_luma": 107.1,
+      "mean_saturation": 26.5,
+      "is_night": false,
+      "dhash_hex": "f860d8f0e0f0c841",
+      "osd_ocr": {
+        "parking_num": 12,
+        "used_parking_num": null,
+        "remain_parking_num": null,
+        "confidence": 0.998,
+        "consistent": false
+      },
+      "osd_verified": {
+        "parking_num": 12,
+        "used_parking_num": 0,
+        "remain_parking_num": 12
+      },
+      "primary_occupied_slots": 0,
+      "total_labeled_slots_in_view": 21,
+      "hard_tags": [
+        "unpainted_concrete",
+        "pole_shadow"
+      ]
+    },
+    {
+      "frame_id": "empty-parking/B2_CAMERA2",
+      "dataset_camera": "B2_CAMERA2",
+      "camera_id": "cam-area-b2-02",
+      "lot_code": "B2",
+      "session_block": "2026-11-02_empty-parking",
+      "dataset_split": "train_seed",
+      "lighting_slice": "day",
+      "mean_luma": 106.15,
+      "mean_saturation": 29.28,
+      "is_night": false,
+      "dhash_hex": "74e0f0f0f8f86e6a",
+      "osd_ocr": {
+        "parking_num": null,
+        "used_parking_num": null,
+        "remain_parking_num": null,
+        "confidence": 0.0,
+        "consistent": false
+      },
+      "osd_verified": {
+        "parking_num": 9,
+        "used_parking_num": 0,
+        "remain_parking_num": 9
+      },
+      "primary_occupied_slots": 0,
+      "total_labeled_slots_in_view": 22,
+      "hard_tags": [
+        "traffic_cones_2",
+        "1080p_shifted_osd"
+      ]
+    },
+    {
+      "frame_id": "empty-parking/B3_CAMERA1",
+      "dataset_camera": "B3_CAMERA1",
+      "camera_id": "cam-area-b3-01",
+      "lot_code": "B3",
+      "session_block": "2026-11-02_empty-parking",
+      "dataset_split": "train_seed",
+      "lighting_slice": "day",
+      "mean_luma": 107.0,
+      "mean_saturation": 29.33,
+      "is_night": false,
+      "dhash_hex": "13e0e0f2f3f06075",
+      "osd_ocr": {
+        "parking_num": 1,
+        "used_parking_num": null,
+        "remain_parking_num": null,
+        "confidence": 1.0,
+        "consistent": false
+      },
+      "osd_verified": {
+        "parking_num": 13,
+        "used_parking_num": 0,
+        "remain_parking_num": 13
+      },
+      "primary_occupied_slots": 1,
+      "total_labeled_slots_in_view": 18,
+      "hard_tags": [
+        "moto_in_car_bay",
+        "osd_false_zero"
+      ]
+    },
+    {
+      "frame_id": "empty-parking/B3_CAMERA2",
+      "dataset_camera": "B3_CAMERA2",
+      "camera_id": "cam-area-b3-02",
+      "lot_code": "B3",
+      "session_block": "2026-11-02_empty-parking",
+      "dataset_split": "train_seed",
+      "lighting_slice": "shadow",
+      "mean_luma": 120.42,
+      "mean_saturation": 45.13,
+      "is_night": false,
+      "dhash_hex": "4948ec6ce6c6e665",
+      "osd_ocr": {
+        "parking_num": 10,
+        "used_parking_num": null,
+        "remain_parking_num": 1,
+        "confidence": 0.957,
+        "consistent": false
+      },
+      "osd_verified": {
+        "parking_num": 10,
+        "used_parking_num": 0,
+        "remain_parking_num": 10
+      },
+      "primary_occupied_slots": 2,
+      "total_labeled_slots_in_view": 18,
+      "hard_tags": [
+        "palm_frond_occlusion_55pct",
+        "moto_in_car_bay",
+        "osd_false_zero"
+      ]
+    },
+    {
+      "frame_id": "empty-parking/B4_CAMERA1",
+      "dataset_camera": "B4_CAMERA1",
+      "camera_id": "cam-area-b4-01",
+      "lot_code": "B4",
+      "session_block": "2026-11-02_empty-parking",
+      "dataset_split": "train_seed",
+      "lighting_slice": "day",
+      "mean_luma": 95.19,
+      "mean_saturation": 21.73,
+      "is_night": false,
+      "dhash_hex": "49f4fcf0f0f0607d",
+      "osd_ocr": {
+        "parking_num": 9,
+        "used_parking_num": null,
+        "remain_parking_num": 9,
+        "confidence": 0.99,
+        "consistent": false
+      },
+      "osd_verified": {
+        "parking_num": 9,
+        "used_parking_num": 0,
+        "remain_parking_num": 9
+      },
+      "primary_occupied_slots": 0,
+      "total_labeled_slots_in_view": 16,
+      "hard_tags": [
+        "passing_bicycle",
+        "hatched_ramp_cone",
+        "unlisted_pwd_paint"
+      ]
+    },
+    {
+      "frame_id": "empty-parking/B4_CAMERA2",
+      "dataset_camera": "B4_CAMERA2",
+      "camera_id": "cam-area-b4-02",
+      "lot_code": "B4",
+      "session_block": "2026-11-02_empty-parking",
+      "dataset_split": "val_block",
+      "lighting_slice": "day",
+      "mean_luma": 102.94,
+      "mean_saturation": 21.69,
+      "is_night": false,
+      "dhash_hex": "f9fcf8f8f4f5f073",
+      "osd_ocr": {
+        "parking_num": 10,
+        "used_parking_num": 0,
+        "remain_parking_num": 10,
+        "confidence": 0.998,
+        "consistent": true
+      },
+      "osd_verified": {
+        "parking_num": 10,
+        "used_parking_num": 0,
+        "remain_parking_num": 10
+      },
+      "primary_occupied_slots": 0,
+      "total_labeled_slots_in_view": 23,
+      "hard_tags": [
+        "edge_palm_fronds",
+        "pillar_cone"
+      ]
+    },
+    {
+      "frame_id": "with-vehicle/B1_CAMERA1",
+      "dataset_camera": "B1_CAMERA1",
+      "camera_id": "cam-area-b1-01",
+      "lot_code": "B1",
+      "session_block": "2026-11-17_day_with-vehicle",
+      "dataset_split": "train_seed",
+      "lighting_slice": "day",
+      "mean_luma": 102.99,
+      "mean_saturation": 42.76,
+      "is_night": false,
+      "dhash_hex": "acd0948e8c60d971",
+      "osd_ocr": {
+        "parking_num": 8,
+        "used_parking_num": 6,
+        "remain_parking_num": 2,
+        "confidence": 0.862,
+        "consistent": true
+      },
+      "osd_verified": {
+        "parking_num": 8,
+        "used_parking_num": 6,
+        "remain_parking_num": 2
+      },
+      "primary_occupied_slots": 11,
+      "total_labeled_slots_in_view": 12,
+      "hard_tags": [
+        "pedestrians_3",
+        "far_tiny_vehicles"
+      ]
+    },
+    {
+      "frame_id": "with-vehicle/B1_CAMERA2",
+      "dataset_camera": "B1_CAMERA2",
+      "camera_id": "cam-area-b1-02",
+      "lot_code": "B1",
+      "session_block": "2026-11-17_day_with-vehicle",
+      "dataset_split": "train_seed",
+      "lighting_slice": "day",
+      "mean_luma": 102.92,
+      "mean_saturation": 40.98,
+      "is_night": false,
+      "dhash_hex": "71e898f161d4b6a6",
+      "osd_ocr": {
+        "parking_num": 5,
+        "used_parking_num": null,
+        "remain_parking_num": 0,
+        "confidence": 1.0,
+        "consistent": false
+      },
+      "osd_verified": {
+        "parking_num": 5,
+        "used_parking_num": 5,
+        "remain_parking_num": 0
+      },
+      "primary_occupied_slots": 13,
+      "total_labeled_slots_in_view": 13,
+      "hard_tags": [
+        "foreground_truncation",
+        "corner_motorcycles"
+      ]
+    },
+    {
+      "frame_id": "with-vehicle/B1_CAMERA3",
+      "dataset_camera": "B1_CAMERA3",
+      "camera_id": "cam-area-b1-03",
+      "lot_code": "B1",
+      "session_block": "2026-11-18_night_with-vehicle",
+      "dataset_split": "train_seed",
+      "lighting_slice": "night",
+      "mean_luma": 29.94,
+      "mean_saturation": 43.52,
+      "is_night": true,
+      "dhash_hex": "4773e1c181414143",
+      "osd_ocr": {
+        "parking_num": 11,
+        "used_parking_num": 2,
+        "remain_parking_num": 9,
+        "confidence": 0.975,
+        "consistent": true
+      },
+      "osd_verified": {
+        "parking_num": 11,
+        "used_parking_num": 2,
+        "remain_parking_num": 9
+      },
+      "primary_occupied_slots": 2,
+      "total_labeled_slots_in_view": 12,
+      "hard_tags": [
+        "night_dark_rgb_luma18",
+        "no_ir_switch"
+      ]
+    },
+    {
+      "frame_id": "with-vehicle/B1_CAMERA4",
+      "dataset_camera": "B1_CAMERA4",
+      "camera_id": "cam-area-b1-04",
+      "lot_code": "B1",
+      "session_block": "2026-11-17_day_with-vehicle",
+      "dataset_split": "train_seed",
+      "lighting_slice": "shadow",
+      "mean_luma": 108.81,
+      "mean_saturation": 32.67,
+      "is_night": false,
+      "dhash_hex": "f4f2f0b039d999b8",
+      "osd_ocr": {
+        "parking_num": 12,
+        "used_parking_num": 1,
+        "remain_parking_num": null,
+        "confidence": 0.999,
+        "consistent": false
+      },
+      "osd_verified": {
+        "parking_num": 12,
+        "used_parking_num": 11,
+        "remain_parking_num": 1
+      },
+      "primary_occupied_slots": 14,
+      "total_labeled_slots_in_view": 20,
+      "hard_tags": [
+        "dense_moto_cluster",
+        "severe_edge_truncation",
+        "traffic_cone"
+      ]
+    },
+    {
+      "frame_id": "with-vehicle/B2_CAMERA1",
+      "dataset_camera": "B2_CAMERA1",
+      "camera_id": "cam-area-b2-01",
+      "lot_code": "B2",
+      "session_block": "2026-11-17_day_with-vehicle",
+      "dataset_split": "train_seed",
+      "lighting_slice": "day",
+      "mean_luma": 114.04,
+      "mean_saturation": 40.14,
+      "is_night": false,
+      "dhash_hex": "89f2daf3e5c2cbc8",
+      "osd_ocr": {
+        "parking_num": 12,
+        "used_parking_num": 7,
+        "remain_parking_num": null,
+        "confidence": 0.994,
+        "consistent": false
+      },
+      "osd_verified": {
+        "parking_num": 12,
+        "used_parking_num": 7,
+        "remain_parking_num": 5
+      },
+      "primary_occupied_slots": 10,
+      "total_labeled_slots_in_view": 21,
+      "hard_tags": [
+        "a_frame_barrier",
+        "unpainted_concrete"
+      ]
+    },
+    {
+      "frame_id": "with-vehicle/B2_CAMERA2",
+      "dataset_camera": "B2_CAMERA2",
+      "camera_id": "cam-area-b2-02",
+      "lot_code": "B2",
+      "session_block": "2026-11-17_day_with-vehicle",
+      "dataset_split": "rehearsal_smoke",
+      "lighting_slice": "shadow",
+      "mean_luma": 109.96,
+      "mean_saturation": 37.05,
+      "is_night": false,
+      "dhash_hex": "c4d8e4b1d8b07648",
+      "osd_ocr": {
+        "parking_num": null,
+        "used_parking_num": null,
+        "remain_parking_num": null,
+        "confidence": 0.0,
+        "consistent": false
+      },
+      "osd_verified": {
+        "parking_num": 9,
+        "used_parking_num": 6,
+        "remain_parking_num": 3
+      },
+      "primary_occupied_slots": 12,
+      "total_labeled_slots_in_view": 22,
+      "hard_tags": [
+        "traffic_cones_4",
+        "pedestrians_2"
+      ]
+    },
+    {
+      "frame_id": "with-vehicle/B3_CAMERA1",
+      "dataset_camera": "B3_CAMERA1",
+      "camera_id": "cam-area-b3-01",
+      "lot_code": "B3",
+      "session_block": "2026-11-17_day_with-vehicle",
+      "dataset_split": "train_seed",
+      "lighting_slice": "shadow",
+      "mean_luma": 114.7,
+      "mean_saturation": 57.53,
+      "is_night": false,
+      "dhash_hex": "5ae8f2e64576724d",
+      "osd_ocr": {
+        "parking_num": 13,
+        "used_parking_num": 1,
+        "remain_parking_num": null,
+        "confidence": 1.0,
+        "consistent": false
+      },
+      "osd_verified": {
+        "parking_num": 13,
+        "used_parking_num": 12,
+        "remain_parking_num": 1
+      },
+      "primary_occupied_slots": 13,
+      "total_labeled_slots_in_view": 18,
+      "hard_tags": [
+        "empty_pwd_bay_L10",
+        "perspective_stacking"
+      ]
+    },
+    {
+      "frame_id": "with-vehicle/B3_CAMERA2",
+      "dataset_camera": "B3_CAMERA2",
+      "camera_id": "cam-area-b3-02",
+      "lot_code": "B3",
+      "session_block": "2026-11-17_day_with-vehicle",
+      "dataset_split": "rehearsal_smoke",
+      "lighting_slice": "day",
+      "mean_luma": 104.79,
+      "mean_saturation": 38.58,
+      "is_night": false,
+      "dhash_hex": "81e0ea78d616864e",
+      "osd_ocr": {
+        "parking_num": 10,
+        "used_parking_num": null,
+        "remain_parking_num": null,
+        "confidence": 1.0,
+        "consistent": false
+      },
+      "osd_verified": {
+        "parking_num": 10,
+        "used_parking_num": 10,
+        "remain_parking_num": 0
+      },
+      "primary_occupied_slots": 10,
+      "total_labeled_slots_in_view": 18,
+      "hard_tags": [
+        "foreground_truncation",
+        "parallel_middle_bay"
+      ]
+    },
+    {
+      "frame_id": "with-vehicle/B4_CAMERA1",
+      "dataset_camera": "B4_CAMERA1",
+      "camera_id": "cam-area-b4-01",
+      "lot_code": "B4",
+      "session_block": "2026-11-17_day_with-vehicle",
+      "dataset_split": "train_seed",
+      "lighting_slice": "day",
+      "mean_luma": 111.14,
+      "mean_saturation": 48.55,
+      "is_night": false,
+      "dhash_hex": "e9e6f09ca4ae5957",
+      "osd_ocr": {
+        "parking_num": 9,
+        "used_parking_num": 7,
+        "remain_parking_num": 2,
+        "confidence": 0.964,
+        "consistent": true
+      },
+      "osd_verified": {
+        "parking_num": 9,
+        "used_parking_num": 7,
+        "remain_parking_num": 2
+      },
+      "primary_occupied_slots": 12,
+      "total_labeled_slots_in_view": 16,
+      "hard_tags": [
+        "shadowed_far_motos",
+        "hatched_ramp_cone"
+      ]
+    },
+    {
+      "frame_id": "with-vehicle/B4_CAMERA2",
+      "dataset_camera": "B4_CAMERA2",
+      "camera_id": "cam-area-b4-02",
+      "lot_code": "B4",
+      "session_block": "2026-11-17_day_with-vehicle",
+      "dataset_split": "train_seed",
+      "lighting_slice": "shadow",
+      "mean_luma": 107.65,
+      "mean_saturation": 23.52,
+      "is_night": false,
+      "dhash_hex": "abf8f432b2332b73",
+      "osd_ocr": {
+        "parking_num": 10,
+        "used_parking_num": 4,
+        "remain_parking_num": 6,
+        "confidence": 0.847,
+        "consistent": true
+      },
+      "osd_verified": {
+        "parking_num": 10,
+        "used_parking_num": 4,
+        "remain_parking_num": 6
+      },
+      "primary_occupied_slots": 12,
+      "total_labeled_slots_in_view": 23,
+      "hard_tags": [
+        "osd_severe_undercount",
+        "shadowed_curb_motos"
+      ]
+    }
+  ]
+}

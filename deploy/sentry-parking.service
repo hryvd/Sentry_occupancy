@@ -1,0 +1,19 @@
+[Unit]
+Description=SENTRY Parking AI & 3-Camera CCTV Studio Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/sentry/ai_services/parking_occupancy
+EnvironmentFile=-/opt/sentry/ai_services/parking_occupancy/.env.production
+Environment="PYTHONPATH=/opt/sentry/ai_services/parking_occupancy/src"
+Environment="SENTRY_SERVER_MODE=1"
+ExecStart=/opt/sentry/.venv/bin/python /opt/sentry/ai_services/parking_occupancy/scripts/launch_ui.py --server --host 0.0.0.0 --port 8080
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

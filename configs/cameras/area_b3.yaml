@@ -1,18 +1,18 @@
-# Area B3 camera config (provisional from hand-held photo ui/samples/area_b3_raw.jpg).
-# Includes CaptureConfig keys + change-monitor parameters for 4-model B2/B3/B4 pipeline.
+# Area B3 Camera Configuration (23-Bay SENTRY Sparta Gym Layout: L1-L10 [L10 PWD], M1-M4, R1-R9)
+# Includes CaptureConfig keys + change-monitor parameters for 4-model B1-B4 pipeline.
 camera_id: cam-area-b3-01
 device_id: occupancy-area-b3-01
-producer_id: occupancy-area-b3-01        # one device_id and one API key per camera (SEC-01)
-lot_code: "B"
+producer_id: occupancy-area-b3-01        # one device_id and one API key per camera (rotated before integration test)
+lot_code: B3
 area: B3
-model_version: sentry-4model-b2-b3-b4-v1
+model_version: sentry-4model-yolo-priority-v2
 
 source: ""                               # TODO: RTSP / video URL of the fixed camera
 reference_resolution: [2576, 1932]
 polygon_config: configs/polygons/area_b3.json
 polygons: configs/polygons/area_b3.json
 model_path: ""
-calibration_version: area-b3-4model-v0-provisional
+calibration_version: sentry-b3-slots-v2
 reference_image: ui/samples/area_b3_raw.jpg   # hand-held photo; replace with fixed-camera frame
 homography: configs/polygons/area_b3.homography.json
 

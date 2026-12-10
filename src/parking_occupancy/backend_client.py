@@ -17,6 +17,7 @@ Modes:
 from __future__ import annotations
 
 import logging
+import os
 import time
 import uuid
 from collections import deque
@@ -90,19 +91,25 @@ class BackendClient:
     # Public transport methods
     # ------------------------------------------------------------------
 
+    @staticmethod
+    def _endpoint_path(endpoint: str) -> str:
+        if endpoint == "heartbeat":
+            return os.environ.get("SENTRY_HEARTBEAT_PATH", "/api/v1/devices/heartbeats")
+        return os.environ.get("SENTRY_OCCUPANCY_PATH", "/api/v1/observations/occupancy")
+
     def post_observation(self, payload: dict[str, Any]) -> None:
-        """Submit an occupancy_observation payload."""
+        """Submit a single-slot occupancy_observation payload (no batch endpoint)."""
         if self._mode == BackendMode.MOCK:
             self._mock_post("occupancy", payload)
         else:
-            self._real_post("/api/v1/observations/occupancy", payload, endpoint="occupancy")
+            self._real_post(self._endpoint_path("occupancy"), payload, endpoint="occupancy")
 
     def post_heartbeat(self, payload: dict[str, Any]) -> None:
         """Submit a device_heartbeat payload."""
         if self._mode == BackendMode.MOCK:
             self._mock_post("heartbeat", payload)
         else:
-            self._real_post("/api/v1/observations/heartbeat", payload, endpoint="heartbeat")
+            self._real_post(self._endpoint_path("heartbeat"), payload, endpoint="heartbeat")
 
     def flush(self) -> None:
         """Attempt to drain retry queue (called on shutdown)."""
@@ -113,7 +120,7 @@ class BackendClient:
                 self._mock_post(item.endpoint, item.payload)
             else:
                 self._real_post(
-                    f"/api/v1/observations/{item.endpoint}",
+                    self._endpoint_path(item.endpoint),
                     item.payload,
                     endpoint=item.endpoint,
                     is_retry=True,
@@ -145,10 +152,11 @@ class BackendClient:
             )
         elif endpoint == "heartbeat":
             logger.info(
-                "[MOCK] HEARTBEAT event_id=%s boot_id=%s lot=%s",
+                "[MOCK] HEARTBEAT event_id=%s boot_id=%s lot=%s seq=%s",
                 event_id,
                 data.get("boot_id", "?")[-8:],
                 data.get("lot_code", "?"),
+                data.get("sequence_number"),
             )
         else:
             logger.info("[MOCK] %s event_id=%s", event_type, event_id)
@@ -174,7 +182,12 @@ class BackendClient:
         if not self._api_base_url:
             raise RuntimeError(
                 "BACKEND_MODE=real requires BACKEND_API_BASE_URL to be configured. "
-                "Real integration is BLOCKED pending approved auth/TLS/device scope."
+                "Real integration is BLOCKED pending staging URL and final contract."
+            )
+        if not self._device_token:
+            raise RuntimeError(
+                "BACKEND_MODE=real requires a per-camera device token "
+                "(set SENTRY_DEVICE_TOKEN_<LOT> or SENTRY_DEVICE_TOKEN)."
             )
 
         try:

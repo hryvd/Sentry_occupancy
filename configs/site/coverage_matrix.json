@@ -1,0 +1,2235 @@
+{
+  "schema_version": "1.0.0",
+  "total_schematic_slots": 127,
+  "total_covered_slots": 124,
+  "total_uncovered_unknown_slots": 3,
+  "lot_summaries": {
+    "B1": {
+      "schematic_slots": 50,
+      "covered_slots": 48,
+      "uncovered_unknown_slots": 2,
+      "multi_camera_overlap_slots": 9,
+      "osd_parkingNum_sum": 36,
+      "cameras": [
+        "cam-area-b1-01",
+        "cam-area-b1-02",
+        "cam-area-b1-03",
+        "cam-area-b1-04"
+      ]
+    },
+    "B2": {
+      "schematic_slots": 27,
+      "covered_slots": 26,
+      "uncovered_unknown_slots": 1,
+      "multi_camera_overlap_slots": 17,
+      "osd_parkingNum_sum": 21,
+      "cameras": [
+        "cam-area-b2-01",
+        "cam-area-b2-02"
+      ]
+    },
+    "B3": {
+      "schematic_slots": 23,
+      "covered_slots": 23,
+      "uncovered_unknown_slots": 0,
+      "multi_camera_overlap_slots": 13,
+      "osd_parkingNum_sum": 23,
+      "cameras": [
+        "cam-area-b3-01",
+        "cam-area-b3-02"
+      ]
+    },
+    "B4": {
+      "schematic_slots": 27,
+      "covered_slots": 27,
+      "uncovered_unknown_slots": 0,
+      "multi_camera_overlap_slots": 12,
+      "osd_parkingNum_sum": 19,
+      "cameras": [
+        "cam-area-b4-01",
+        "cam-area-b4-02"
+      ]
+    }
+  },
+  "slots": [
+    {
+      "lot_code": "B1",
+      "slot_id": "L1",
+      "space_id": "30000000-0000-4000-8000-000000000001",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-02": 0.92
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L2",
+      "space_id": "30000000-0000-4000-8000-000000000002",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-02": 0.95
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L3",
+      "space_id": "30000000-0000-4000-8000-000000000003",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-02": 0.95
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L4",
+      "space_id": "30000000-0000-4000-8000-000000000004",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-02": 0.95
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L5",
+      "space_id": "30000000-0000-4000-8000-000000000005",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-02": 0.95
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L6",
+      "space_id": "30000000-0000-4000-8000-000000000006",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L7",
+      "space_id": "30000000-0000-4000-8000-000000000007",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L8",
+      "space_id": "30000000-0000-4000-8000-000000000008",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L9",
+      "space_id": "30000000-0000-4000-8000-000000000009",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L10",
+      "space_id": "30000000-0000-4000-8000-000000000010",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L11",
+      "space_id": "30000000-0000-4000-8000-000000000011",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-02": 0.86
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L12",
+      "space_id": "30000000-0000-4000-8000-000000000012",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-02": 0.86
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L13",
+      "space_id": "30000000-0000-4000-8000-000000000013",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-02": 0.86
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L14",
+      "space_id": "30000000-0000-4000-8000-000000000014",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-03",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-03": 0.93
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L15",
+      "space_id": "30000000-0000-4000-8000-000000000015",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-03",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-03": 0.93
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L16",
+      "space_id": "30000000-0000-4000-8000-000000000016",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-03",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-03": 0.93
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L17",
+      "space_id": "30000000-0000-4000-8000-000000000017",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-03",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-03": 0.93
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L18",
+      "space_id": "30000000-0000-4000-8000-000000000018",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-03",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-03": 0.93
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L19",
+      "space_id": "30000000-0000-4000-8000-000000000019",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-03",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-03": 0.93
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L20",
+      "space_id": "30000000-0000-4000-8000-000000000020",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-03",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-03": 0.85
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "L21",
+      "space_id": "30000000-0000-4000-8000-000000000021",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-03",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-03": 0.85
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R1",
+      "space_id": "30000000-0000-4000-8000-000000000022",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-01",
+      "secondary_camera_ids": [
+        "cam-area-b1-03"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b1-01": 0.93,
+        "cam-area-b1-03": 0.78
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R2",
+      "space_id": "30000000-0000-4000-8000-000000000023",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-01",
+      "secondary_camera_ids": [
+        "cam-area-b1-03"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b1-01": 0.93,
+        "cam-area-b1-03": 0.78
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R3",
+      "space_id": "30000000-0000-4000-8000-000000000024",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-01",
+      "secondary_camera_ids": [
+        "cam-area-b1-03"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b1-01": 0.93,
+        "cam-area-b1-03": 0.78
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R4",
+      "space_id": "30000000-0000-4000-8000-000000000025",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-01",
+      "secondary_camera_ids": [
+        "cam-area-b1-03"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b1-01": 0.93,
+        "cam-area-b1-03": 0.78
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R5",
+      "space_id": "30000000-0000-4000-8000-000000000026",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-01": 0.93
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R6",
+      "space_id": "30000000-0000-4000-8000-000000000027",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-01": 0.93
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R7",
+      "space_id": "30000000-0000-4000-8000-000000000028",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-01",
+      "secondary_camera_ids": [
+        "cam-area-b1-04"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b1-01": 0.86,
+        "cam-area-b1-04": 0.8
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R8",
+      "space_id": "30000000-0000-4000-8000-000000000029",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-01",
+      "secondary_camera_ids": [
+        "cam-area-b1-04"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b1-01": 0.86,
+        "cam-area-b1-04": 0.84
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R9",
+      "space_id": "30000000-0000-4000-8000-000000000030",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-01",
+      "secondary_camera_ids": [
+        "cam-area-b1-04"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b1-01": 0.86,
+        "cam-area-b1-04": 0.84
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R10",
+      "space_id": "30000000-0000-4000-8000-000000000031",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-01",
+      "secondary_camera_ids": [
+        "cam-area-b1-04"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b1-01": 0.86,
+        "cam-area-b1-04": 0.84
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R11",
+      "space_id": "30000000-0000-4000-8000-000000000032",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-01",
+      "secondary_camera_ids": [
+        "cam-area-b1-04"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b1-01": 0.86,
+        "cam-area-b1-04": 0.72
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R12",
+      "space_id": "30000000-0000-4000-8000-000000000033",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-01": 0.86
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R13",
+      "space_id": "30000000-0000-4000-8000-000000000034",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.91
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R14",
+      "space_id": "30000000-0000-4000-8000-000000000035",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.91
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R15",
+      "space_id": "30000000-0000-4000-8000-000000000036",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.91
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R16",
+      "space_id": "30000000-0000-4000-8000-000000000037",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.91
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R17",
+      "space_id": "30000000-0000-4000-8000-000000000038",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.91
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R18",
+      "space_id": "30000000-0000-4000-8000-000000000039",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.9
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "R19",
+      "space_id": "30000000-0000-4000-8000-000000000040",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.78
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "M1",
+      "space_id": "30000000-0000-4000-8000-000000000041",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.86
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "M2",
+      "space_id": "30000000-0000-4000-8000-000000000042",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.86
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "M3",
+      "space_id": "30000000-0000-4000-8000-000000000043",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.86
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "M4",
+      "space_id": "30000000-0000-4000-8000-000000000044",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.86
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "M5",
+      "space_id": "30000000-0000-4000-8000-000000000045",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.86
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "M6",
+      "space_id": "30000000-0000-4000-8000-000000000046",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.86
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "M7",
+      "space_id": "30000000-0000-4000-8000-000000000047",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.86
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "M8",
+      "space_id": "30000000-0000-4000-8000-000000000048",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b1-04",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b1-04": 0.86
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "M9",
+      "space_id": "30000000-0000-4000-8000-000000000049",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "uncovered_unknown",
+      "owner_camera_id": null,
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {},
+      "uncovered_reason": "Outside B1_CAMERA4 left fisheye field-of-view (beyond x=55 vignette cutoff); unmonitored by B1_CAMERA1..3."
+    },
+    {
+      "lot_code": "B1",
+      "slot_id": "M10",
+      "space_id": "30000000-0000-4000-8000-000000000050",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "uncovered_unknown",
+      "owner_camera_id": null,
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {},
+      "uncovered_reason": "Outside B1_CAMERA4 left fisheye field-of-view (beyond x=55 vignette cutoff); unmonitored by B1_CAMERA1..3."
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L1",
+      "space_id": "30000000-0000-4000-8000-000000000101",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-01",
+      "secondary_camera_ids": [
+        "cam-area-b2-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-01": 0.92,
+        "cam-area-b2-02": 0.74
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L2",
+      "space_id": "30000000-0000-4000-8000-000000000102",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-01",
+      "secondary_camera_ids": [
+        "cam-area-b2-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-01": 0.92,
+        "cam-area-b2-02": 0.74
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L3",
+      "space_id": "30000000-0000-4000-8000-000000000103",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-01",
+      "secondary_camera_ids": [
+        "cam-area-b2-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-01": 0.92,
+        "cam-area-b2-02": 0.74
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L4",
+      "space_id": "30000000-0000-4000-8000-000000000104",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-01",
+      "secondary_camera_ids": [
+        "cam-area-b2-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-01": 0.92,
+        "cam-area-b2-02": 0.74
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L5",
+      "space_id": "30000000-0000-4000-8000-000000000105",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-01",
+      "secondary_camera_ids": [
+        "cam-area-b2-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-01": 0.92,
+        "cam-area-b2-02": 0.74
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L6",
+      "space_id": "30000000-0000-4000-8000-000000000106",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [
+        "cam-area-b2-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.92,
+        "cam-area-b2-01": 0.78
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L7",
+      "space_id": "30000000-0000-4000-8000-000000000107",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [
+        "cam-area-b2-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.92,
+        "cam-area-b2-01": 0.78
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L8",
+      "space_id": "30000000-0000-4000-8000-000000000108",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [
+        "cam-area-b2-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.92,
+        "cam-area-b2-01": 0.78
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L9",
+      "space_id": "30000000-0000-4000-8000-000000000109",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [
+        "cam-area-b2-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.92,
+        "cam-area-b2-01": 0.78
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L10",
+      "space_id": "30000000-0000-4000-8000-000000000110",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [
+        "cam-area-b2-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.92,
+        "cam-area-b2-01": 0.78
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "L11",
+      "space_id": "30000000-0000-4000-8000-000000000111",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.92
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M1",
+      "space_id": "30000000-0000-4000-8000-000000000123",
+      "zone": "middle",
+      "compatibility": "car_only",
+      "orientation": "parallel",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-01",
+      "secondary_camera_ids": [
+        "cam-area-b2-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-01": 0.95,
+        "cam-area-b2-02": 0.76
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M2",
+      "space_id": "30000000-0000-4000-8000-000000000124",
+      "zone": "middle",
+      "compatibility": "car_only",
+      "orientation": "parallel",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-01",
+      "secondary_camera_ids": [
+        "cam-area-b2-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-01": 0.93,
+        "cam-area-b2-02": 0.85
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M3",
+      "space_id": "30000000-0000-4000-8000-000000000125",
+      "zone": "middle",
+      "compatibility": "car_only",
+      "orientation": "parallel",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [
+        "cam-area-b2-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.95,
+        "cam-area-b2-01": 0.8
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M4",
+      "space_id": "30000000-0000-4000-8000-000000000126",
+      "zone": "middle",
+      "compatibility": "car_only",
+      "orientation": "parallel",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [
+        "cam-area-b2-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.95,
+        "cam-area-b2-01": 0.74
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "M5",
+      "space_id": "30000000-0000-4000-8000-000000000127",
+      "zone": "middle",
+      "compatibility": "car_only",
+      "orientation": "parallel",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R1",
+      "space_id": "30000000-0000-4000-8000-000000000112",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b2-01": 0.91
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R2",
+      "space_id": "30000000-0000-4000-8000-000000000113",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b2-01": 0.9
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R3",
+      "space_id": "30000000-0000-4000-8000-000000000114",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b2-01": 0.94
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R4",
+      "space_id": "30000000-0000-4000-8000-000000000115",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b2-01": 0.95
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R5",
+      "space_id": "30000000-0000-4000-8000-000000000116",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-01",
+      "secondary_camera_ids": [
+        "cam-area-b2-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-01": 0.95,
+        "cam-area-b2-02": 0.8
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R6",
+      "space_id": "30000000-0000-4000-8000-000000000117",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [
+        "cam-area-b2-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.9,
+        "cam-area-b2-01": 0.76
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R7",
+      "space_id": "30000000-0000-4000-8000-000000000118",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [
+        "cam-area-b2-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.94,
+        "cam-area-b2-01": 0.72
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R8",
+      "space_id": "30000000-0000-4000-8000-000000000119",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.95
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R9",
+      "space_id": "30000000-0000-4000-8000-000000000120",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.94
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R10",
+      "space_id": "30000000-0000-4000-8000-000000000121",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b2-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b2-02": 0.89
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B2",
+      "slot_id": "R11",
+      "space_id": "30000000-0000-4000-8000-000000000122",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "uncovered_unknown",
+      "owner_camera_id": null,
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {},
+      "uncovered_reason": "Directly beneath B2_CAMERA2 East mounting pole (cone-cordoned dead zone outside usable frustum)."
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "L1",
+      "space_id": "30000000-0000-4000-8000-000000000301",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b3-02": 0.91
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "L2",
+      "space_id": "30000000-0000-4000-8000-000000000302",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b3-02": 0.91
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "L3",
+      "space_id": "30000000-0000-4000-8000-000000000303",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b3-02": 0.91
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "L4",
+      "space_id": "30000000-0000-4000-8000-000000000304",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-01",
+      "secondary_camera_ids": [
+        "cam-area-b3-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b3-01": 0.9,
+        "cam-area-b3-02": 0.76
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "L5",
+      "space_id": "30000000-0000-4000-8000-000000000305",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-01",
+      "secondary_camera_ids": [
+        "cam-area-b3-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b3-01": 0.9,
+        "cam-area-b3-02": 0.76
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "L6",
+      "space_id": "30000000-0000-4000-8000-000000000306",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-01",
+      "secondary_camera_ids": [
+        "cam-area-b3-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b3-01": 0.9,
+        "cam-area-b3-02": 0.76
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "L7",
+      "space_id": "30000000-0000-4000-8000-000000000307",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-01",
+      "secondary_camera_ids": [
+        "cam-area-b3-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b3-01": 0.9,
+        "cam-area-b3-02": 0.76
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "L8",
+      "space_id": "30000000-0000-4000-8000-000000000308",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-01",
+      "secondary_camera_ids": [
+        "cam-area-b3-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b3-01": 0.9,
+        "cam-area-b3-02": 0.76
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "L9",
+      "space_id": "30000000-0000-4000-8000-000000000309",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-01",
+      "secondary_camera_ids": [
+        "cam-area-b3-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b3-01": 0.9,
+        "cam-area-b3-02": 0.76
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "L10",
+      "space_id": "30000000-0000-4000-8000-000000000310",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": true,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b3-01": 0.93
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "M1",
+      "space_id": "30000000-0000-4000-8000-000000000311",
+      "zone": "middle",
+      "compatibility": "car_only",
+      "orientation": "parallel",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-02",
+      "secondary_camera_ids": [
+        "cam-area-b3-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b3-02": 0.95,
+        "cam-area-b3-01": 0.76
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "M2",
+      "space_id": "30000000-0000-4000-8000-000000000312",
+      "zone": "middle",
+      "compatibility": "car_only",
+      "orientation": "parallel",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-02",
+      "secondary_camera_ids": [
+        "cam-area-b3-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b3-02": 0.93,
+        "cam-area-b3-01": 0.85
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "M3",
+      "space_id": "30000000-0000-4000-8000-000000000313",
+      "zone": "middle",
+      "compatibility": "car_only",
+      "orientation": "parallel",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-01",
+      "secondary_camera_ids": [
+        "cam-area-b3-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b3-01": 0.94,
+        "cam-area-b3-02": 0.8
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "M4",
+      "space_id": "30000000-0000-4000-8000-000000000314",
+      "zone": "middle",
+      "compatibility": "car_only",
+      "orientation": "parallel",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-01",
+      "secondary_camera_ids": [
+        "cam-area-b3-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b3-01": 0.95,
+        "cam-area-b3-02": 0.76
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "R1",
+      "space_id": "30000000-0000-4000-8000-000000000315",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b3-02": 0.92
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "R2",
+      "space_id": "30000000-0000-4000-8000-000000000316",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b3-02": 0.95
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "R3",
+      "space_id": "30000000-0000-4000-8000-000000000317",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-02",
+      "secondary_camera_ids": [
+        "cam-area-b3-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b3-02": 0.95,
+        "cam-area-b3-01": 0.74
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "R4",
+      "space_id": "30000000-0000-4000-8000-000000000318",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-02",
+      "secondary_camera_ids": [
+        "cam-area-b3-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b3-02": 0.93,
+        "cam-area-b3-01": 0.74
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "R5",
+      "space_id": "30000000-0000-4000-8000-000000000319",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-02",
+      "secondary_camera_ids": [
+        "cam-area-b3-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b3-02": 0.91,
+        "cam-area-b3-01": 0.74
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "R6",
+      "space_id": "30000000-0000-4000-8000-000000000320",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b3-01": 0.94
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "R7",
+      "space_id": "30000000-0000-4000-8000-000000000321",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b3-01": 0.95
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "R8",
+      "space_id": "30000000-0000-4000-8000-000000000322",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b3-01": 0.95
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B3",
+      "slot_id": "R9",
+      "space_id": "30000000-0000-4000-8000-000000000323",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b3-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b3-01": 0.95
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "L1",
+      "space_id": "30000000-0000-4000-8000-000000000201",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-01": 0.94
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "L2",
+      "space_id": "30000000-0000-4000-8000-000000000202",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-01": 0.95
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "L3",
+      "space_id": "30000000-0000-4000-8000-000000000203",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-01": 0.95
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "L4",
+      "space_id": "30000000-0000-4000-8000-000000000204",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-01",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-01": 0.94
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "L5",
+      "space_id": "30000000-0000-4000-8000-000000000205",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-01",
+      "secondary_camera_ids": [
+        "cam-area-b4-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b4-01": 0.91,
+        "cam-area-b4-02": 0.72
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "L6",
+      "space_id": "30000000-0000-4000-8000-000000000206",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [
+        "cam-area-b4-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.95,
+        "cam-area-b4-01": 0.76
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "L7",
+      "space_id": "30000000-0000-4000-8000-000000000207",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [
+        "cam-area-b4-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.96,
+        "cam-area-b4-01": 0.76
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "L8",
+      "space_id": "30000000-0000-4000-8000-000000000208",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [
+        "cam-area-b4-01"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.95,
+        "cam-area-b4-01": 0.76
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "R1",
+      "space_id": "30000000-0000-4000-8000-000000000209",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-01",
+      "secondary_camera_ids": [
+        "cam-area-b4-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b4-01": 0.9,
+        "cam-area-b4-02": 0.82
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "R2",
+      "space_id": "30000000-0000-4000-8000-000000000210",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-01",
+      "secondary_camera_ids": [
+        "cam-area-b4-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b4-01": 0.9,
+        "cam-area-b4-02": 0.82
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "R3",
+      "space_id": "30000000-0000-4000-8000-000000000211",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-01",
+      "secondary_camera_ids": [
+        "cam-area-b4-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b4-01": 0.9,
+        "cam-area-b4-02": 0.82
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "R4",
+      "space_id": "30000000-0000-4000-8000-000000000212",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-01",
+      "secondary_camera_ids": [
+        "cam-area-b4-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b4-01": 0.9,
+        "cam-area-b4-02": 0.82
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "R5",
+      "space_id": "30000000-0000-4000-8000-000000000213",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-01",
+      "secondary_camera_ids": [
+        "cam-area-b4-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b4-01": 0.9,
+        "cam-area-b4-02": 0.82
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "R6",
+      "space_id": "30000000-0000-4000-8000-000000000214",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-01",
+      "secondary_camera_ids": [
+        "cam-area-b4-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b4-01": 0.9,
+        "cam-area-b4-02": 0.82
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "R7",
+      "space_id": "30000000-0000-4000-8000-000000000215",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-01",
+      "secondary_camera_ids": [
+        "cam-area-b4-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b4-01": 0.9,
+        "cam-area-b4-02": 0.82
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "R8",
+      "space_id": "30000000-0000-4000-8000-000000000216",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-01",
+      "secondary_camera_ids": [
+        "cam-area-b4-02"
+      ],
+      "visibility_by_camera": {
+        "cam-area-b4-01": 0.9,
+        "cam-area-b4-02": 0.82
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "R9",
+      "space_id": "30000000-0000-4000-8000-000000000217",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "R10",
+      "space_id": "30000000-0000-4000-8000-000000000218",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "M1",
+      "space_id": "30000000-0000-4000-8000-000000000219",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "M2",
+      "space_id": "30000000-0000-4000-8000-000000000220",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "M3",
+      "space_id": "30000000-0000-4000-8000-000000000221",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "M4",
+      "space_id": "30000000-0000-4000-8000-000000000222",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "M5",
+      "space_id": "30000000-0000-4000-8000-000000000223",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "M6",
+      "space_id": "30000000-0000-4000-8000-000000000224",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "M7",
+      "space_id": "30000000-0000-4000-8000-000000000225",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "M8",
+      "space_id": "30000000-0000-4000-8000-000000000226",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.88
+      },
+      "uncovered_reason": null
+    },
+    {
+      "lot_code": "B4",
+      "slot_id": "M9",
+      "space_id": "30000000-0000-4000-8000-000000000227",
+      "zone": "moto",
+      "compatibility": "motorcycle_only",
+      "orientation": "motorcycle",
+      "is_pwd": false,
+      "status": "covered",
+      "owner_camera_id": "cam-area-b4-02",
+      "secondary_camera_ids": [],
+      "visibility_by_camera": {
+        "cam-area-b4-02": 0.88
+      },
+      "uncovered_reason": null
+    }
+  ]
+}

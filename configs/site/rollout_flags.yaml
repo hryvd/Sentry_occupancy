@@ -1,0 +1,16 @@
+# Phase 6 Per-Lot Cutover & Instant Rollback Configuration
+# Default: BackendMode.MOCK only; shadow mode ON; live cutover OFF until staging sign-off.
+schema_version: "1.0.0"
+backend_mode: "mock"
+shadow_mode_enabled: true
+active_model_version: "sentry-4model-yolo-anchored-v3"
+legacy_model_version: "sentry-4model-yolo-priority-v2"
+
+# Per-lot cutover gate:
+#   false -> legacy area_bN single-camera baseline is authoritative; CCTVEngine runs in shadow & logs disagreements
+#   true  -> multi-camera YOLO-anchored CCTVEngine is authoritative; flipping back to false rolls back immediately
+lot_cutover_enabled:
+  B1: false
+  B2: false
+  B3: false
+  B4: false

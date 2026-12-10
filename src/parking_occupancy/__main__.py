@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -112,12 +113,21 @@ def main() -> int:
     freshness = FreshnessTracker.from_config(capture_cfg)
 
     backend_mode = BackendMode.MOCK if args.backend_mode == "mock" else BackendMode.REAL
-    client = BackendClient(mode=backend_mode, config=capture_cfg)
+    lot_token_var = f"SENTRY_DEVICE_TOKEN_{capture_cfg.lot_code.upper()}"
+    device_token = os.environ.get(lot_token_var) or os.environ.get("SENTRY_DEVICE_TOKEN", "")
+    api_base_url = os.environ.get("BACKEND_API_BASE_URL", "")
+    client = BackendClient(
+        mode=backend_mode,
+        config=capture_cfg,
+        api_base_url=api_base_url,
+        device_token=device_token,
+    )
     emitter = EventEmitter(
         producer_id=capture_cfg.device_id,
         model_version=capture_cfg.model_version,
         calibration_version=polygon_map.calibration_version,
         client=client,
+        lot_code=capture_cfg.lot_code,
     )
 
     # -- Main loop ------------------------------------------------------------

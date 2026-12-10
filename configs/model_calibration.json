@@ -1,0 +1,99 @@
+{
+  "version": "sentry-yolo-priority-v2",
+  "updated_at": "2026-11-26T10:07:51Z",
+  "weights": {
+    "model_1": 0.1548,
+    "model_2": 0.0785,
+    "model_3": 0.3557,
+    "model_4": 0.411
+  },
+  "lot_thresholds": {
+    "B1": 0.5,
+    "B2": 0.5131,
+    "B3": 0.5,
+    "B4": 0.5
+  },
+  "yolo_count_priority": 0.9,
+  "slot_biases": {
+    "B2:L1": 0.0764,
+    "B2:L2": 0.0677,
+    "B2:L3": -0.0279,
+    "B2:L4": 0.0847,
+    "B2:L7": -0.0133,
+    "B2:L8": 0.0745,
+    "B2:L10": 0.0784,
+    "B2:L11": 0.0699,
+    "B2:M1": -0.0249,
+    "B2:M2": 0.0924,
+    "B2:M3": -0.0011,
+    "B2:M4": 0.1032,
+    "B2:M5": -0.0505,
+    "B2:R1": 0.1085,
+    "B2:R2": 0.0753,
+    "B2:R3": -0.38,
+    "B2:R4": 0.0917,
+    "B2:R5": -0.0044,
+    "B2:R6": -0.38,
+    "B2:R7": -0.38,
+    "B2:R8": 0.1192,
+    "B2:R9": 0.1515,
+    "B2:R10": 0.2233,
+    "B2:L5": -0.0097,
+    "B2:L6": -0.0097,
+    "B2:L9": -0.0094
+  },
+  "stats": {
+    "submissions": 16,
+    "total_slots_checked": 363,
+    "correct_before": 354,
+    "correct_after": 412,
+    "last_submission": {
+      "timestamp": "2026-11-26T10:07:51Z",
+      "area": "B2",
+      "upload_id": "",
+      "slots_checked": 23,
+      "actual_occupied": 18,
+      "actual_vehicle_count": 18,
+      "accuracy_before_pct": 100.0,
+      "accuracy_after_pct": 108.7,
+      "false_positives_before": 0,
+      "false_negatives_before": 0,
+      "model_brier_loss": {
+        "model_1": 0.1144,
+        "model_2": 0.1756,
+        "model_3": 0.1124,
+        "model_4": 0.1126
+      },
+      "weights_before": {
+        "model_1": 0.1546,
+        "model_2": 0.0801,
+        "model_3": 0.355,
+        "model_4": 0.4103
+      },
+      "weights_after": {
+        "model_1": 0.1548,
+        "model_2": 0.0785,
+        "model_3": 0.3557,
+        "model_4": 0.411
+      },
+      "threshold_before": 0.5131,
+      "threshold_after": 0.5131,
+      "updated_slot_biases": {
+        "L1": 0.0764,
+        "L2": 0.0677,
+        "L4": 0.0847,
+        "L7": -0.0133,
+        "L8": 0.0745,
+        "L10": 0.0784,
+        "L11": 0.0699,
+        "M4": 0.1032,
+        "R2": 0.0753,
+        "R5": -0.0044,
+        "R8": 0.1192,
+        "R9": 0.1515,
+        "R10": 0.2233
+      },
+      "note": ""
+    }
+  }
+}

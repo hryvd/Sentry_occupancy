@@ -1,10 +1,10 @@
-# Lot B4 Camera Configuration (27-Bay 4-Model Optimization: 18 Cars + 9 Motorcycles)
+# Lot B4 Camera Configuration (27-Bay SENTRY Albert Einstein Layout: L1-L8, R1-R10, M1-M9)
 # Uses planar tyre-line calibrated homography at 2048x1536 resolution.
 
 camera_id: cam-area-b4-01
-lot_code: B
+lot_code: B4
 device_id: occupancy-area-b4-01
-model_version: sentry-4model-b2-b4-v1
+model_version: sentry-4model-yolo-priority-v2
 
 # Camera source left empty so --still / local runner supplies input
 source: ""

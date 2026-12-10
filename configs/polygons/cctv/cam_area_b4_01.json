@@ -1,0 +1,1091 @@
+{
+  "_comment": "Phase 2 calibrated CCTV geometry for B4_CAMERA1 (cam-area-b4-01) in Lot B4.",
+  "camera_id": "cam-area-b4-01",
+  "dataset_camera": "B4_CAMERA1",
+  "lot_code": "B4",
+  "calibration_version": "cctv-b4-cam01-v2",
+  "camera_angle_type": "cctv_oblique",
+  "reference_resolution": [
+    1920,
+    1200
+  ],
+  "bev_canvas_size": [
+    1200,
+    1200
+  ],
+  "lens_distortion": {
+    "model": "radial_brown_conrady",
+    "k1": -0.16,
+    "k2": 0.02,
+    "focal_scale": 0.82
+  },
+  "valid_mask_polygon": [
+    [
+      135,
+      18
+    ],
+    [
+      1785,
+      18
+    ],
+    [
+      1895,
+      250
+    ],
+    [
+      1912,
+      600
+    ],
+    [
+      1890,
+      960
+    ],
+    [
+      1795,
+      1182
+    ],
+    [
+      125,
+      1182
+    ],
+    [
+      22,
+      955
+    ],
+    [
+      10,
+      600
+    ],
+    [
+      28,
+      250
+    ]
+  ],
+  "osd_mask_boxes": [
+    {
+      "role": "timestamp",
+      "bbox_px": [
+        30,
+        14,
+        595,
+        62
+      ]
+    },
+    {
+      "role": "counter_band",
+      "bbox_px": [
+        0,
+        938,
+        1020,
+        992
+      ]
+    },
+    {
+      "role": "camera_label",
+      "bbox_px": [
+        1395,
+        872,
+        1620,
+        916
+      ]
+    }
+  ],
+  "vegetation_ignore_polygons": [],
+  "qa_privacy_blurs": {
+    "with-vehicle": [
+      [
+        570,
+        845,
+        760,
+        1060
+      ],
+      [
+        1005,
+        165,
+        1390,
+        285
+      ]
+    ]
+  },
+  "homography_matrix": [
+    [
+      1.5143206,
+      3.58106357,
+      996.82745144
+    ],
+    [
+      4.08833999,
+      1.58428009,
+      -1235.98798482
+    ],
+    [
+      0.00255857,
+      -0.00023787,
+      1.0
+    ]
+  ],
+  "src_points": [
+    [
+      398.4,
+      198.7
+    ],
+    [
+      155.3,
+      351.1
+    ],
+    [
+      179.4,
+      408.6
+    ],
+    [
+      448.8,
+      229.3
+    ],
+    [
+      351.0,
+      169.9
+    ],
+    [
+      133.4,
+      298.8
+    ],
+    [
+      154.6,
+      349.4
+    ],
+    [
+      397.0,
+      197.8
+    ]
+  ],
+  "dst_points": [
+    [
+      431.79,
+      617.11
+    ],
+    [
+      591.12,
+      617.11
+    ],
+    [
+      591.12,
+      696.15
+    ],
+    [
+      431.79,
+      696.15
+    ],
+    [
+      431.79,
+      540.59
+    ],
+    [
+      591.12,
+      540.59
+    ],
+    [
+      591.12,
+      619.64
+    ],
+    [
+      431.79,
+      619.64
+    ]
+  ],
+  "ground_anchors": [
+    {
+      "id": "anchor_1",
+      "image_xy": [
+        320.0,
+        420.0
+      ],
+      "bev_xy": [
+        1736.91,
+        429.17
+      ]
+    },
+    {
+      "id": "anchor_2",
+      "image_xy": [
+        1520.0,
+        420.0
+      ],
+      "bev_xy": [
+        1002.82,
+        1178.44
+      ]
+    },
+    {
+      "id": "anchor_3",
+      "image_xy": [
+        1480.0,
+        820.0
+      ],
+      "bev_xy": [
+        1344.73,
+        1331.53
+      ]
+    },
+    {
+      "id": "anchor_4",
+      "image_xy": [
+        360.0,
+        820.0
+      ],
+      "bev_xy": [
+        2594.66,
+        889.28
+      ]
+    }
+  ],
+  "spaces": [
+    {
+      "space_id": "30000000-0000-4000-8000-000000000206",
+      "slot_number": "L6",
+      "lot_code": "B4",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "secondary",
+      "visibility_score": 0.76,
+      "svg_box": [
+        1349.34,
+        1928.46,
+        1847.24,
+        2175.48
+      ],
+      "polygon_bev": [
+        [
+          431.79,
+          617.11
+        ],
+        [
+          591.12,
+          617.11
+        ],
+        [
+          591.12,
+          696.15
+        ],
+        [
+          431.79,
+          696.15
+        ]
+      ],
+      "polygon_px": [
+        [
+          398.4,
+          198.7
+        ],
+        [
+          155.3,
+          351.1
+        ],
+        [
+          179.4,
+          408.6
+        ],
+        [
+          448.8,
+          229.3
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000207",
+      "slot_number": "L7",
+      "lot_code": "B4",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "secondary",
+      "visibility_score": 0.76,
+      "svg_box": [
+        1349.34,
+        1689.34,
+        1847.24,
+        1936.36
+      ],
+      "polygon_bev": [
+        [
+          431.79,
+          540.59
+        ],
+        [
+          591.12,
+          540.59
+        ],
+        [
+          591.12,
+          619.64
+        ],
+        [
+          431.79,
+          619.64
+        ]
+      ],
+      "polygon_px": [
+        [
+          351.0,
+          169.9
+        ],
+        [
+          133.4,
+          298.8
+        ],
+        [
+          154.6,
+          349.4
+        ],
+        [
+          397.0,
+          197.8
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000208",
+      "slot_number": "L8",
+      "lot_code": "B4",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "secondary",
+      "visibility_score": 0.76,
+      "svg_box": [
+        1349.34,
+        1450.23,
+        1847.24,
+        1697.25
+      ],
+      "polygon_bev": [
+        [
+          431.79,
+          464.07
+        ],
+        [
+          591.12,
+          464.07
+        ],
+        [
+          591.12,
+          543.12
+        ],
+        [
+          431.79,
+          543.12
+        ]
+      ],
+      "polygon_px": [
+        [
+          311.1,
+          145.7
+        ],
+        [
+          115.5,
+          256.2
+        ],
+        [
+          132.8,
+          297.4
+        ],
+        [
+          349.7,
+          169.1
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000209",
+      "slot_number": "R1",
+      "lot_code": "B4",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "primary",
+      "visibility_score": 0.9,
+      "svg_box": [
+        2564.31,
+        3127.98,
+        3062.21,
+        3375.0
+      ],
+      "polygon_bev": [
+        [
+          820.58,
+          1000.95
+        ],
+        [
+          979.91,
+          1000.95
+        ],
+        [
+          979.91,
+          1080.0
+        ],
+        [
+          820.58,
+          1080.0
+        ]
+      ],
+      "polygon_px": [
+        [
+          1263.3,
+          145.6
+        ],
+        [
+          1100.7,
+          286.5
+        ],
+        [
+          1203.3,
+          314.5
+        ],
+        [
+          1392.8,
+          164.7
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000210",
+      "slot_number": "R2",
+      "lot_code": "B4",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "primary",
+      "visibility_score": 0.9,
+      "svg_box": [
+        2564.31,
+        2888.87,
+        3062.21,
+        3135.89
+      ],
+      "polygon_bev": [
+        [
+          820.58,
+          924.44
+        ],
+        [
+          979.91,
+          924.44
+        ],
+        [
+          979.91,
+          1003.48
+        ],
+        [
+          820.58,
+          1003.48
+        ]
+      ],
+      "polygon_px": [
+        [
+          1121.9,
+          124.8
+        ],
+        [
+          986.6,
+          255.3
+        ],
+        [
+          1097.4,
+          285.6
+        ],
+        [
+          1259.1,
+          145.0
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000211",
+      "slot_number": "R3",
+      "lot_code": "B4",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "primary",
+      "visibility_score": 0.9,
+      "svg_box": [
+        2564.31,
+        2649.75,
+        3062.21,
+        2896.77
+      ],
+      "polygon_bev": [
+        [
+          820.58,
+          847.92
+        ],
+        [
+          979.91,
+          847.92
+        ],
+        [
+          979.91,
+          926.97
+        ],
+        [
+          820.58,
+          926.97
+        ]
+      ],
+      "polygon_px": [
+        [
+          993.7,
+          105.9
+        ],
+        [
+          881.2,
+          226.5
+        ],
+        [
+          983.4,
+          254.4
+        ],
+        [
+          1118.0,
+          124.2
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000212",
+      "slot_number": "R4",
+      "lot_code": "B4",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "primary",
+      "visibility_score": 0.9,
+      "svg_box": [
+        2564.31,
+        2410.64,
+        3062.21,
+        2657.66
+      ],
+      "polygon_bev": [
+        [
+          820.58,
+          771.4
+        ],
+        [
+          979.91,
+          771.4
+        ],
+        [
+          979.91,
+          850.45
+        ],
+        [
+          820.58,
+          850.45
+        ]
+      ],
+      "polygon_px": [
+        [
+          881.4,
+          89.3
+        ],
+        [
+          787.3,
+          200.8
+        ],
+        [
+          878.3,
+          225.7
+        ],
+        [
+          990.3,
+          105.4
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000213",
+      "slot_number": "R5",
+      "lot_code": "B4",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "primary",
+      "visibility_score": 0.9,
+      "svg_box": [
+        2564.31,
+        2171.52,
+        3062.21,
+        2418.54
+      ],
+      "polygon_bev": [
+        [
+          820.58,
+          694.89
+        ],
+        [
+          979.91,
+          694.89
+        ],
+        [
+          979.91,
+          773.93
+        ],
+        [
+          820.58,
+          773.93
+        ]
+      ],
+      "polygon_px": [
+        [
+          783.9,
+          75.0
+        ],
+        [
+          704.5,
+          178.2
+        ],
+        [
+          784.7,
+          200.1
+        ],
+        [
+          878.4,
+          88.9
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000214",
+      "slot_number": "R6",
+      "lot_code": "B4",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "primary",
+      "visibility_score": 0.9,
+      "svg_box": [
+        2564.31,
+        1932.41,
+        3062.21,
+        2179.43
+      ],
+      "polygon_bev": [
+        [
+          820.58,
+          618.37
+        ],
+        [
+          979.91,
+          618.37
+        ],
+        [
+          979.91,
+          697.42
+        ],
+        [
+          820.58,
+          697.42
+        ]
+      ],
+      "polygon_px": [
+        [
+          699.4,
+          62.5
+        ],
+        [
+          631.8,
+          158.3
+        ],
+        [
+          702.3,
+          177.6
+        ],
+        [
+          781.3,
+          74.6
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000215",
+      "slot_number": "R7",
+      "lot_code": "B4",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "primary",
+      "visibility_score": 0.9,
+      "svg_box": [
+        2564.31,
+        1693.3,
+        3062.21,
+        1940.32
+      ],
+      "polygon_bev": [
+        [
+          820.58,
+          541.86
+        ],
+        [
+          979.91,
+          541.86
+        ],
+        [
+          979.91,
+          620.9
+        ],
+        [
+          820.58,
+          620.9
+        ]
+      ],
+      "polygon_px": [
+        [
+          626.0,
+          51.7
+        ],
+        [
+          568.0,
+          140.8
+        ],
+        [
+          629.9,
+          157.8
+        ],
+        [
+          697.2,
+          62.2
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000216",
+      "slot_number": "R8",
+      "lot_code": "B4",
+      "zone": "right",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "primary",
+      "visibility_score": 0.9,
+      "svg_box": [
+        2564.31,
+        1454.18,
+        3062.21,
+        1701.2
+      ],
+      "polygon_bev": [
+        [
+          820.58,
+          465.34
+        ],
+        [
+          979.91,
+          465.34
+        ],
+        [
+          979.91,
+          544.38
+        ],
+        [
+          820.58,
+          544.38
+        ]
+      ],
+      "polygon_px": [
+        [
+          561.9,
+          42.3
+        ],
+        [
+          511.6,
+          125.4
+        ],
+        [
+          566.2,
+          140.4
+        ],
+        [
+          624.0,
+          51.4
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000201",
+      "slot_number": "L1",
+      "lot_code": "B4",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "primary",
+      "visibility_score": 0.94,
+      "svg_box": [
+        1349.34,
+        3124.03,
+        1847.24,
+        3371.05
+      ],
+      "polygon_bev": [
+        [
+          431.79,
+          999.69
+        ],
+        [
+          591.12,
+          999.69
+        ],
+        [
+          591.12,
+          1078.74
+        ],
+        [
+          431.79,
+          1078.74
+        ]
+      ],
+      "polygon_px": [
+        [
+          1075.0,
+          705.0
+        ],
+        [
+          1075.0,
+          1175.0
+        ],
+        [
+          1695.0,
+          1175.0
+        ],
+        [
+          1695.0,
+          705.0
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000202",
+      "slot_number": "L2",
+      "lot_code": "B4",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "primary",
+      "visibility_score": 0.95,
+      "svg_box": [
+        1349.34,
+        2884.91,
+        1847.24,
+        3131.93
+      ],
+      "polygon_bev": [
+        [
+          431.79,
+          923.17
+        ],
+        [
+          591.12,
+          923.17
+        ],
+        [
+          591.12,
+          1002.22
+        ],
+        [
+          431.79,
+          1002.22
+        ]
+      ],
+      "polygon_px": [
+        [
+          1125.0,
+          495.0
+        ],
+        [
+          565.0,
+          925.0
+        ],
+        [
+          765.0,
+          1055.0
+        ],
+        [
+          1335.0,
+          625.0
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000203",
+      "slot_number": "L3",
+      "lot_code": "B4",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "primary",
+      "visibility_score": 0.95,
+      "svg_box": [
+        1349.34,
+        2645.8,
+        1847.24,
+        2892.82
+      ],
+      "polygon_bev": [
+        [
+          431.79,
+          846.66
+        ],
+        [
+          591.12,
+          846.66
+        ],
+        [
+          591.12,
+          925.7
+        ],
+        [
+          431.79,
+          925.7
+        ]
+      ],
+      "polygon_px": [
+        [
+          775.0,
+          385.0
+        ],
+        [
+          385.0,
+          720.0
+        ],
+        [
+          555.0,
+          895.0
+        ],
+        [
+          1055.0,
+          485.0
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000204",
+      "slot_number": "L4",
+      "lot_code": "B4",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "primary",
+      "visibility_score": 0.94,
+      "svg_box": [
+        1349.34,
+        2406.69,
+        1847.24,
+        2653.71
+      ],
+      "polygon_bev": [
+        [
+          431.79,
+          770.14
+        ],
+        [
+          591.12,
+          770.14
+        ],
+        [
+          591.12,
+          849.19
+        ],
+        [
+          431.79,
+          849.19
+        ]
+      ],
+      "polygon_px": [
+        [
+          615.0,
+          305.0
+        ],
+        [
+          265.0,
+          555.0
+        ],
+        [
+          375.0,
+          695.0
+        ],
+        [
+          765.0,
+          380.0
+        ]
+      ]
+    },
+    {
+      "space_id": "30000000-0000-4000-8000-000000000205",
+      "slot_number": "L5",
+      "lot_code": "B4",
+      "zone": "left",
+      "compatibility": "car_only",
+      "orientation": "perpendicular",
+      "is_pwd": false,
+      "ownership_role": "primary",
+      "visibility_score": 0.91,
+      "svg_box": [
+        1349.34,
+        2167.57,
+        1847.24,
+        2414.59
+      ],
+      "polygon_bev": [
+        [
+          431.79,
+          693.62
+        ],
+        [
+          591.12,
+          693.62
+        ],
+        [
+          591.12,
+          772.67
+        ],
+        [
+          431.79,
+          772.67
+        ]
+      ],
+      "polygon_px": [
+        [
+          475.0,
+          245.0
+        ],
+        [
+          200.0,
+          435.0
+        ],
+        [
+          260.0,
+          535.0
+        ],
+        [
+          605.0,
+          300.0
+        ]
+      ]
+    }
+  ]
+}

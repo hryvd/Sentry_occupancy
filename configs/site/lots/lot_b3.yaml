@@ -1,0 +1,335 @@
+lot_code: B3
+svg_source: 2.svg
+total_slots: 23
+covered_slots: 23
+uncovered_slots: 0
+osd_parking_num_sum: 23
+cameras:
+- cam-area-b3-01
+- cam-area-b3-02
+slots:
+- lot_code: B3
+  slot_id: L1
+  space_id: 30000000-0000-4000-8000-000000000301
+  zone: left
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-02
+  secondary_camera_ids: []
+  visibility_by_camera:
+    cam-area-b3-02: 0.91
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: L2
+  space_id: 30000000-0000-4000-8000-000000000302
+  zone: left
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-02
+  secondary_camera_ids: []
+  visibility_by_camera:
+    cam-area-b3-02: 0.91
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: L3
+  space_id: 30000000-0000-4000-8000-000000000303
+  zone: left
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-02
+  secondary_camera_ids: []
+  visibility_by_camera:
+    cam-area-b3-02: 0.91
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: L4
+  space_id: 30000000-0000-4000-8000-000000000304
+  zone: left
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-01
+  secondary_camera_ids:
+  - cam-area-b3-02
+  visibility_by_camera:
+    cam-area-b3-01: 0.9
+    cam-area-b3-02: 0.76
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: L5
+  space_id: 30000000-0000-4000-8000-000000000305
+  zone: left
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-01
+  secondary_camera_ids:
+  - cam-area-b3-02
+  visibility_by_camera:
+    cam-area-b3-01: 0.9
+    cam-area-b3-02: 0.76
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: L6
+  space_id: 30000000-0000-4000-8000-000000000306
+  zone: left
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-01
+  secondary_camera_ids:
+  - cam-area-b3-02
+  visibility_by_camera:
+    cam-area-b3-01: 0.9
+    cam-area-b3-02: 0.76
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: L7
+  space_id: 30000000-0000-4000-8000-000000000307
+  zone: left
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-01
+  secondary_camera_ids:
+  - cam-area-b3-02
+  visibility_by_camera:
+    cam-area-b3-01: 0.9
+    cam-area-b3-02: 0.76
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: L8
+  space_id: 30000000-0000-4000-8000-000000000308
+  zone: left
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-01
+  secondary_camera_ids:
+  - cam-area-b3-02
+  visibility_by_camera:
+    cam-area-b3-01: 0.9
+    cam-area-b3-02: 0.76
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: L9
+  space_id: 30000000-0000-4000-8000-000000000309
+  zone: left
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-01
+  secondary_camera_ids:
+  - cam-area-b3-02
+  visibility_by_camera:
+    cam-area-b3-01: 0.9
+    cam-area-b3-02: 0.76
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: L10
+  space_id: 30000000-0000-4000-8000-000000000310
+  zone: left
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: true
+  status: covered
+  owner_camera_id: cam-area-b3-01
+  secondary_camera_ids: []
+  visibility_by_camera:
+    cam-area-b3-01: 0.93
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: M1
+  space_id: 30000000-0000-4000-8000-000000000311
+  zone: middle
+  compatibility: car_only
+  orientation: parallel
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-02
+  secondary_camera_ids:
+  - cam-area-b3-01
+  visibility_by_camera:
+    cam-area-b3-02: 0.95
+    cam-area-b3-01: 0.76
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: M2
+  space_id: 30000000-0000-4000-8000-000000000312
+  zone: middle
+  compatibility: car_only
+  orientation: parallel
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-02
+  secondary_camera_ids:
+  - cam-area-b3-01
+  visibility_by_camera:
+    cam-area-b3-02: 0.93
+    cam-area-b3-01: 0.85
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: M3
+  space_id: 30000000-0000-4000-8000-000000000313
+  zone: middle
+  compatibility: car_only
+  orientation: parallel
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-01
+  secondary_camera_ids:
+  - cam-area-b3-02
+  visibility_by_camera:
+    cam-area-b3-01: 0.94
+    cam-area-b3-02: 0.8
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: M4
+  space_id: 30000000-0000-4000-8000-000000000314
+  zone: middle
+  compatibility: car_only
+  orientation: parallel
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-01
+  secondary_camera_ids:
+  - cam-area-b3-02
+  visibility_by_camera:
+    cam-area-b3-01: 0.95
+    cam-area-b3-02: 0.76
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: R1
+  space_id: 30000000-0000-4000-8000-000000000315
+  zone: right
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-02
+  secondary_camera_ids: []
+  visibility_by_camera:
+    cam-area-b3-02: 0.92
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: R2
+  space_id: 30000000-0000-4000-8000-000000000316
+  zone: right
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-02
+  secondary_camera_ids: []
+  visibility_by_camera:
+    cam-area-b3-02: 0.95
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: R3
+  space_id: 30000000-0000-4000-8000-000000000317
+  zone: right
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-02
+  secondary_camera_ids:
+  - cam-area-b3-01
+  visibility_by_camera:
+    cam-area-b3-02: 0.95
+    cam-area-b3-01: 0.74
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: R4
+  space_id: 30000000-0000-4000-8000-000000000318
+  zone: right
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-02
+  secondary_camera_ids:
+  - cam-area-b3-01
+  visibility_by_camera:
+    cam-area-b3-02: 0.93
+    cam-area-b3-01: 0.74
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: R5
+  space_id: 30000000-0000-4000-8000-000000000319
+  zone: right
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-02
+  secondary_camera_ids:
+  - cam-area-b3-01
+  visibility_by_camera:
+    cam-area-b3-02: 0.91
+    cam-area-b3-01: 0.74
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: R6
+  space_id: 30000000-0000-4000-8000-000000000320
+  zone: right
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-01
+  secondary_camera_ids: []
+  visibility_by_camera:
+    cam-area-b3-01: 0.94
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: R7
+  space_id: 30000000-0000-4000-8000-000000000321
+  zone: right
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-01
+  secondary_camera_ids: []
+  visibility_by_camera:
+    cam-area-b3-01: 0.95
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: R8
+  space_id: 30000000-0000-4000-8000-000000000322
+  zone: right
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-01
+  secondary_camera_ids: []
+  visibility_by_camera:
+    cam-area-b3-01: 0.95
+  uncovered_reason: null
+- lot_code: B3
+  slot_id: R9
+  space_id: 30000000-0000-4000-8000-000000000323
+  zone: right
+  compatibility: car_only
+  orientation: perpendicular
+  is_pwd: false
+  status: covered
+  owner_camera_id: cam-area-b3-01
+  secondary_camera_ids: []
+  visibility_by_camera:
+    cam-area-b3-01: 0.95
+  uncovered_reason: null

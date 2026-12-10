@@ -12,8 +12,10 @@ import csv
 import os
 from pathlib import Path
 import sys
+from typing import Any
 
 import cv2
+# pyrefly: ignore[missing-import]
 import numpy as np
 
 THIS_DIR = Path(__file__).resolve().parent
@@ -94,9 +96,9 @@ class Vehicle:
         self.box = tuple(box)
         self.src = src
         self.score = float(score)
-        self.foot: np.ndarray | None = None
-        self.center: np.ndarray | None = None
-        self.t: float | None = None
+        self.foot: np.ndarray = np.zeros((4, 2), dtype=np.float64)
+        self.center: np.ndarray = np.zeros(2, dtype=np.float64)
+        self.t: float = 0.0
         self.slot: str | None = None
         self.method = ""
         self.zone = "aisle"
@@ -149,21 +151,24 @@ LOT2_MANUAL = [
 
 
 def lot2_slots() -> list[Slot]:
-    """Build the 27 painted bays of Lot B4 in metres."""
+    """Build the 27 official SENTRY bays of Lot B4 (3.svg: L1-L8, R1-R10, M1-M9 bottom/near -> top/far) in metres."""
     slots: list[Slot] = []
-    for k in range(8):
+    for idx_s in range(8):
+        k = 7 - idx_s
         y0 = 9.0 + 2.4 * k
-        slots.append(Slot(f"L{k + 1}", "left", [(4.4, y0), (9.2, y0), (9.2, y0 + 2.4), (4.4, y0 + 2.4)]))
+        slots.append(Slot(f"L{idx_s + 1}", "left", [(4.4, y0), (9.2, y0), (9.2, y0 + 2.4), (4.4, y0 + 2.4)]))
     th = np.radians(-10.0)
     v = np.array([np.cos(th), np.sin(th)]) * 5.0
-    for k in range(10):
+    for idx_s in range(10):
+        k = 9 - idx_s
         y0, y1 = 3.4 + 2.4 * k, 5.8 + 2.4 * k
         p1 = np.array([14.0 + 0.045 * (y0 - 5.8), y0])
         p2 = np.array([14.0 + 0.045 * (y1 - 5.8), y1])
-        slots.append(Slot(f"R{k + 1}", "right", [p1, p2, p2 + v, p1 + v]))
-    for k in range(9):
+        slots.append(Slot(f"R{idx_s + 1}", "right", [p1, p2, p2 + v, p1 + v]))
+    for idx_s in range(9):
+        k = 8 - idx_s
         y0 = 20.01 + 0.82 * k
-        slots.append(Slot(f"MB{k + 1}", "moto", [(1.9, y0), (4.2, y0), (4.2, y0 + 0.82), (1.9, y0 + 0.82)]))
+        slots.append(Slot(f"M{idx_s + 1}", "moto", [(1.9, y0), (4.2, y0), (4.2, y0 + 0.82), (1.9, y0 + 0.82)]))
     return slots
 
 
@@ -195,7 +200,9 @@ LOT1_DETECTIONS = [
     ("aisle", (804, 679, 1026, 874), 0.93), ("aisle", (926, 574, 1058, 684), 0.93), ("aisle", (995, 516, 1089, 602), 0.91),
     ("aisle", (1041, 500, 1099, 550), 0.81),
 ]
-LOT1_STACKS = [dict(id="S1", row="right", box=(1266, 461, 1420, 540), score=0.83, x_range=(1300, 1425), y_range=(452, 512))]
+LOT1_STACKS: list[dict[str, Any]] = [
+    dict(id="S1", row="right", box=(1266, 461, 1420, 540), score=0.83, x_range=(1300, 1425), y_range=(452, 512))
+]
 LOT1_MOTO = (22, 1000, 240, 1162)
 LOT1_ROW_X = {"left": (3.6, 10.2), "right": (17.0, 22.2)}
 LOT1_EXPECTED = 11
@@ -258,6 +265,7 @@ class Stack:
         self.row = cfg["row"]
         self.box = cfg["box"]
         self.score = cfg["score"]
+        self.n_prior: int = 0
         self.roofs = sorted(roof_lines(img, cfg["x_range"], cfg["y_range"]), reverse=True)
         rb = roof_count_robustness(img, cfg["x_range"], cfg["y_range"])
         self.robust = [rb.get(k + 1, 0.0) for k in range(len(self.roofs))]
@@ -271,7 +279,28 @@ def mark_prior(vehs, anchors) -> None:
 
 def lot1_zone(c) -> str:
     x = c[0]
-    return "left" if x < 9.9 else "right" if x > 16.6 else "aisle"
+    if x < 9.9:
+        return "left"
+    if 11.7 <= x <= 14.7:
+        return "middle"
+    if x > 16.6:
+        return "right"
+    return "aisle"
+
+
+def lot1_middle_slots() -> list[Slot]:
+    """Build the 5 official SENTRY middle parallel car bays M1..M5 (1.svg) along Lot B2 center column."""
+    bands = [
+        ("M1", 15.40, 19.00),
+        ("M2", 11.50, 15.40),
+        ("M3", 7.60, 11.50),
+        ("M4", 5.10, 7.60),
+        ("M5", 2.60, 5.10),
+    ]
+    return [
+        Slot(sid, "middle", [(11.9, y0), (14.5, y0), (14.5, y1), (11.9, y1)], inferred=False)
+        for sid, y0, y1 in bands
+    ]
 
 
 def infer_row(vs, row: str, n_expected: int, tag: str) -> list[Slot]:
@@ -347,7 +376,7 @@ def run_lot1(
 
     if live_boxes is not None:
         filtered = []
-        s1_hits = []
+        s1_hits: list[float] = []
         for kind, box, src, sc in live_boxes:
             if enable_stack and _box_inside(box, s1_box, pad=22.0):
                 s1_hits.append(sc)
@@ -357,7 +386,7 @@ def run_lot1(
     else:
         boxes = [("car", b, "yolox", sc) for _, b, sc in LOT1_DETECTIONS] + [("moto", LOT1_MOTO, "yolox", 0.90)]
         vehs = build_vehicles(boxes, tv, lot1_zone)
-        s1_hits = [LOT1_STACKS[0]["score"]]
+        s1_hits = [float(LOT1_STACKS[0]["score"])]
 
     mark_prior(vehs, [sl[3] for sl in T.SLOTS])
 
@@ -382,8 +411,9 @@ def run_lot1(
         slots = [Slot(s.id, s.row, s.poly.copy(), inferred=s.inferred) for s in fixed_slots]
     else:
         slots = []
-        for row, tag in (("left", "L"), ("right", "R")):
-            slots += infer_row([v for v in vehs if v.zone == row], row, LOT1_EXPECTED, tag)
+        slots += infer_row([v for v in vehs if v.zone == "left"], "left", LOT1_EXPECTED, "L")
+        slots += lot1_middle_slots()
+        slots += infer_row([v for v in vehs if v.zone == "right"], "right", LOT1_EXPECTED, "R")
     return tv, slots, vehs, valid
 
 
@@ -552,7 +582,7 @@ def hidden_share(slot: Slot, vehs: list[Vehicle], to_photo, shape) -> float:
     if shape is None or to_photo is None:
         return 0.0
     m = np.zeros(shape[:2], np.uint8)
-    cv2.fillPoly(m, [np.int32(to_photo(slot.poly))], 1)
+    cv2.fillPoly(m, [np.asarray(to_photo(slot.poly), dtype=np.int32)], 1)
     tot = int(m.sum())
     if tot == 0:
         return 0.0

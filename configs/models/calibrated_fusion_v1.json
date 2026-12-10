@@ -1,0 +1,20 @@
+{
+  "version": "sentry-4model-yolo-anchored-v3",
+  "weights_logit": {
+    "model_1": 0.45,
+    "model_2": 3.8187,
+    "model_3": 4.3915,
+    "model_4": 0.45
+  },
+  "weights_normalized_share": {
+    "model_1": 0.0494,
+    "model_2": 0.4192,
+    "model_3": 0.482,
+    "model_4": 0.0494
+  },
+  "intercept": -3.5614,
+  "platt_a": 0.871,
+  "platt_b": -0.0657,
+  "threshold": 0.5,
+  "max_truth_bias_abs": 0.15
+}

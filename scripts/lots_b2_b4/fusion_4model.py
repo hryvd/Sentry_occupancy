@@ -36,10 +36,12 @@ for _p in (str(THIS_DIR), str(AREA_B2_DIR)):
         sys.path.insert(0, _p)
 
 import parking_ai_check as pac  # noqa: E402
+import sentry_slot_maps as SM  # noqa: E402
 import slot_occupancy as SO  # noqa: E402
 import topview_slots as T  # noqa: E402
+import truth_calibration as TC  # noqa: E402
 
-WEIGHTS = (0.15, 0.15, 0.20, 0.50)
+WEIGHTS = (0.15, 0.10, 0.35, 0.40)
 CSV_HEADER = [
     "area",
     "slot_id",
@@ -228,14 +230,16 @@ def score_lot_4model(
     topview_img: np.ndarray | None = None,
     z_at=None,
     live_yolox_boxes: np.ndarray | None = None,
-) -> list[dict[str, Any]]:
-    """Compute Model 1..4, Weighted Mean (M4=50%), Final State, and Final ID per slot."""
+    calibration: dict[str, Any] | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Compute Model 1..4, YOLO-Priority Reconciled Mean, Final State, and Final ID per SENTRY slot."""
     to_photo = SO.photo_px(tv)
     tv_vis = _topview_visual_stats(topview_img, tv, slots)
     non_stack_vehs = [v for v in vehs if v.src != "stack"]
+    sentry_by_id = {d["slot_id"]: d for d in SM.build_sentry_slots(area_code)}
 
     ordered_infos = []
-    for row_key in ("left", "right", "moto"):
+    for row_key in ("left", "middle", "right", "moto"):
         if row_key in rows_dict:
             ordered_infos.extend(rows_dict[row_key])
 
@@ -249,7 +253,6 @@ def score_lot_4model(
         bay_pitch = max(float(s.t1 - s.t0), 0.5)
         min_req_gap = 0.65 if s.row == "moto" else SO.MIN_CAR_GAP_M
 
-        # --- Initial State (single-frame perspective check BEFORE top-down/stack/re-fit) ---
         compat_raw_cov = sum(
             SO.overlap(vv.foot, s.poly) for vv in non_stack_vehs if (vv.kind == "moto") == (s.row == "moto")
         ) / max(s.area, 1e-4)
@@ -257,20 +260,18 @@ def score_lot_4model(
         raw_assigned_hit = v is not None and v.src == "yolox" and v.method.startswith(("1 ", "2 "))
         initial_state = "occupied" if (compat_raw_cov >= 0.35 or raw_assigned_hit) else "available"
 
-        # Optional MiDaS height residual at photo projection of bay center
         z_val = None
         if z_at is not None and img_bgr is not None:
             px, py = to_photo([s.center])[0]
             if 0 <= px < img_bgr.shape[1] and 0 <= py < img_bgr.shape[0]:
                 z_val = z_at(float(px), float(py))
 
-        # --- Model 1: Geometry (weight 0.15) ---
+        # --- Model 1: Geometry (15%) ---
         if v is not None:
             if v.src == "stack":
                 geom_base = 0.72 + 0.18 * float(v.robust)
             else:
                 v_foot_share = R.get(v.id, {}).get(s.id, cov_ratio)
-                # Geometric alignment around bay center compensates for thin moto bays
                 center_align = math.exp(-abs(float(v.t or s.t) - s.t) / (1.25 * bay_pitch))
                 geom_base = max(cov_ratio, 0.75 * v_foot_share + 0.25 * center_align, 0.76 * center_align)
             if z_val is not None and z_val >= 2.0:
@@ -281,7 +282,7 @@ def score_lot_4model(
         else:
             model_1 = _clip01(cov_ratio * 0.60 if cov_ratio > 0.05 else 0.03)
 
-        # --- Model 2: Contextual Slot Analysis (weight 0.15) ---
+        # --- Model 2: Contextual Slot Analysis (10%) ---
         blocked_frac = _clip01(1.0 - free_w / min_req_gap)
         if v is not None:
             if v.src == "stack":
@@ -294,77 +295,65 @@ def score_lot_4model(
             else:
                 model_2 = _clip01(max(0.02, 0.15 * cov_ratio + 0.10 * hidden + 0.05 * blocked_frac))
 
-        # --- Model 3: YOLO Detector (weight 0.20) ---
+        # --- Model 3: YOLO Vehicle Detector & Assignment Priority (35% HIGH PRIORITY) ---
         if v is not None:
             if v.src == "yolox":
                 model_3 = _clip01(v.score)
             elif v.src == "stack":
-                model_3 = _clip01(v.score * float(v.robust))
+                model_3 = _clip01(max(0.58, v.score * float(v.robust)))
             else:
-                model_3 = 0.750
+                model_3 = 0.780
         else:
-            # No vehicle assigned to this bay: check only strong unassigned boxes overlapping bay footprint
-            model_3 = 0.000
+            # Check unassigned compatible YOLO footprint overlap as secondary signal
+            unassigned_cov = sum(
+                SO.overlap(vv.foot, s.poly) * float(vv.score)
+                for vv in non_stack_vehs
+                if vv.slot is None and (vv.kind == "moto") == (s.row == "moto")
+            ) / max(s.area, 1e-4)
+            model_3 = _clip01(unassigned_cov * 0.85) if unassigned_cov >= 0.18 else 0.000
 
-        # --- Model 4: Top-Down View Full Geometry + Context + YOLO Re-Analysis (weight 0.50 — HIGH VALUE) ---
-        stage_map = {"1": 0.95, "2": 0.91, "3": 0.87, "4": 0.86, "5": 0.78}
+        # --- Model 4: Top-Down SENTRY Slot + YOLO Re-Analysis (40% HIGH PRIORITY) ---
+        stage_map = {"1": 0.96, "2": 0.92, "3": 0.88, "4": 0.87, "5": 0.82}
         tv_edge = tv_vis.get(s.id)
         if v is not None:
-            st_base = stage_map.get(v.method[:1], 0.82)
+            st_base = stage_map.get(v.method[:1], 0.84)
             if v.src == "stack":
-                st_base = 0.72 + 0.22 * float(v.robust)
-            # Re-evaluate all three signals in top-down space + prior/context confirmation
-            td_yolo = max(model_3, 0.80 if v.prior else model_3)
-            td_core = 0.42 * st_base + 0.22 * model_1 + 0.18 * model_2 + 0.18 * td_yolo
+                st_base = 0.74 + 0.20 * float(v.robust)
+            td_yolo = max(model_3, 0.82 if v.prior else model_3)
+            td_core = 0.36 * st_base + 0.32 * td_yolo + 0.18 * model_1 + 0.14 * model_2
             if tv_edge is not None:
-                # Visual verification in rectified topview confirms mass inside bay polygon
                 vis_adj = 0.85 * td_core + 0.15 * max(tv_edge, 0.75 if td_core >= 0.75 else tv_edge)
                 model_4 = _clip01(max(td_core * 0.98, vis_adj))
             else:
                 model_4 = _clip01(max(td_core, st_base * 0.94))
         else:
             if info["status"] == "FREE (blocked)":
-                model_4 = _clip01(0.40 * model_1 + 0.45 * model_2 + 0.15 * model_3)
+                model_4 = _clip01(0.30 * model_1 + 0.35 * model_2 + 0.35 * model_3)
             else:
-                base_free = 0.30 * model_1 + 0.35 * model_2 + 0.20 * model_3 + 0.03
+                base_free = 0.25 * model_1 + 0.25 * model_2 + 0.40 * model_3 + 0.02
                 if tv_edge is not None:
-                    base_free = 0.85 * base_free + 0.15 * tv_edge * 0.25
+                    base_free = 0.85 * base_free + 0.15 * tv_edge * 0.22
                 model_4 = _clip01(base_free)
 
-        # --- High-Value Model 4 Weighted Mean ---
-        mean_val = (
-            WEIGHTS[0] * model_1
-            + WEIGHTS[1] * model_2
-            + WEIGHTS[2] * model_3
-            + WEIGHTS[3] * model_4
-        )
-        mean_val = round(_clip01(mean_val), 4)
-
-        if info["status"] == "UNKNOWN":
-            final_state = "unknown"
-            final_id = 0
-        elif mean_val >= 0.50:
-            final_state = "occupied"
-            final_id = 1
-        else:
-            final_state = "available"
-            final_id = 0
-
+        sdef = sentry_by_id.get(s.id, {})
+        init_status = "unknown" if info["status"] == "UNKNOWN" else "available"
         results.append({
             "area": area_code,
             "slot_id": s.id,
             "row": s.row,
-            "zone": s.row,
-            "compatibility": s.compat,
-            "space_id": "",
+            "zone": sdef.get("zone", s.row),
+            "compatibility": sdef.get("compatibility", s.compat),
+            "space_id": sdef.get("space_id", ""),
+            "svg_box": sdef.get("svg_box"),
+            "is_pwd": bool(sdef.get("is_pwd", False)),
             "initial_state": initial_state,
             "model_1": round(model_1, 4),
             "model_2": round(model_2, 4),
             "model_3": round(model_3, 4),
             "model_4": round(model_4, 4),
-            "mean": mean_val,
-            "final_state": final_state,
-            "final_id": final_id,
+            "mean": 0.0,
+            "final_state": init_status,
+            "final_id": 0,
             "backend_display_code": "TBD (B-P...)",
             "matched_vehicle": v.id if v else "",
             "matched_kind": v.kind if v else "",
@@ -377,7 +366,30 @@ def score_lot_4model(
             "center_m": [round(float(s.center[0]), 2), round(float(s.center[1]), 2)],
         })
 
-    return results
+    # Compute in-corridor YOLO counts & effective vehicle counts (including verified roof-stacks)
+    in_lot_cars = [
+        vv for vv in non_stack_vehs
+        if vv.kind != "moto" and (vv.slot is not None or vv.zone in ("left", "middle", "right"))
+    ]
+    in_lot_motos = [
+        vv for vv in non_stack_vehs
+        if vv.kind == "moto" and (vv.slot is not None or vv.zone == "moto")
+    ]
+    stack_cars = [vv for vv in vehs if vv.src == "stack" and vv.slot is not None]
+
+    yolo_car_cnt = len([vv for vv in non_stack_vehs if vv.kind != "moto"]) if area_code.upper() == "B2" else len(in_lot_cars)
+    eff_car_cnt = len(in_lot_cars) + len(stack_cars)
+    yolo_moto_cnt = len(in_lot_motos)
+
+    results, yolo_summary = TC.reconcile_with_yolo_priority(
+        area_code=area_code,
+        rows=results,
+        yolo_car_count=yolo_car_cnt,
+        yolo_moto_count=yolo_moto_cnt,
+        effective_car_count=eff_car_cnt,
+        calibration=calibration,
+    )
+    return results, yolo_summary
 
 
 def write_occupancy_csv(rows: list[dict[str, Any]], path: Path) -> None:
@@ -437,110 +449,18 @@ def render_lot_2d_map(
     scored_rows: list[dict[str, Any]],
     size_m: np.ndarray,
     ppm: int = 44,
+    area_code: str | None = None,
+    yolo_summary: dict[str, Any] | None = None,
+    weights: dict[str, float] | None = None,
 ) -> np.ndarray:
-    """Render a crisp 2D metric output plot showing slots, footprints, means, and final_id (1/0)."""
-    row_by_id = {r["slot_id"]: r for r in scored_rows}
-
-    all_pts = [valid_poly] + [s.poly for s in slots] + [v.foot for v in vehs if v.src != "stack"]
-    stacked = np.vstack(all_pts)
-    min_x = float(min(0.0, stacked[:, 0].min()))
-    max_x = float(max(float(size_m[0]), stacked[:, 0].max()))
-    min_y = float(min(0.0, stacked[:, 1].min()))
-    max_y = float(max(float(size_m[1]), stacked[:, 1].max()))
-
-    pad_top = 138
-    pad_side = 36
-    pad_bot = 52
-    W = int((max_x - min_x) * ppm) + 2 * pad_side
-    H = int((max_y - min_y) * ppm) + pad_top + pad_bot
-    img = np.full((H, W, 3), 248, dtype=np.uint8)
-
-    def to_px(pts) -> np.ndarray:
-        arr = np.asarray(pts, dtype=np.float64).reshape(-1, 2)
-        return np.column_stack(((arr[:, 0] - min_x) * ppm + pad_side, (arr[:, 1] - min_y) * ppm + pad_top))
-
-    # Subtle 2 m grid
-    grid_step = 2.0
-    gx = math.floor(min_x / grid_step) * grid_step
-    while gx <= max_x:
-        x_pix = int((gx - min_x) * ppm + pad_side)
-        cv2.line(img, (x_pix, pad_top - 6), (x_pix, H - pad_bot + 6), (233, 236, 242), 1)
-        gx += grid_step
-    gy = math.floor(min_y / grid_step) * grid_step
-    while gy <= max_y:
-        y_pix = int((gy - min_y) * ppm + pad_top)
-        cv2.line(img, (pad_side - 6, y_pix), (W - pad_side + 6, y_pix), (233, 236, 242), 1)
-        gy += grid_step
-
-    # Camera valid boundary
-    cv2.polylines(img, [np.int32(np.round(to_px(valid_poly)))], True, (175, 182, 195), 2, cv2.LINE_AA)
-
-    # Slot polygons (Red = 1/occupied, Green = 0/available, Grey = unknown)
-    for s in slots:
-        r = row_by_id[s.id]
-        col = (60, 62, 224) if r["final_id"] == 1 else ((140, 145, 155) if r["final_state"] == "unknown" else (65, 185, 78))
-        _draw_poly_alpha(img, to_px(s.poly), col, 0.32, outline=2)
-
-    # Vehicle footprints (including aisle cars + non-stack footprints)
-    for v in vehs:
-        if v.src == "stack":
-            continue
-        _draw_poly_alpha(img, to_px(v.foot), (115, 120, 130), 0.36, outline=1)
-        _draw_pill_label(img, v.id, to_px(v.center[None])[0], scale=0.36, fg=(255, 255, 255), bg=(82, 88, 98))
-
-    # Slot ID + weighted mean % + [1/0] labels
-    for s in slots:
-        r = row_by_id[s.id]
-        is_moto = (s.row == "moto")
-        c = to_px(s.center[None])[0]
-        if not is_moto:
-            c = c + np.array([0.0, -10.0])
-        txt = f"{s.id} {r['mean']*100:.0f}% [{r['final_id']}]"
-        fg = (165, 25, 25) if r["final_id"] == 1 else (20, 115, 45)
-        _draw_pill_label(img, txt, c, scale=0.35 if is_moto else 0.44, fg=fg, bg=(255, 255, 255))
-
-    # Header card
-    occ_cnt = sum(r["final_id"] == 1 for r in scored_rows)
-    free_cnt = sum(r["final_id"] == 0 for r in scored_rows)
-    tot_cnt = len(scored_rows)
-    rate = (occ_cnt / tot_cnt * 100.0) if tot_cnt else 0.0
-    cv2.rectangle(img, (16, 12), (W - 16, 112), (24, 30, 42), -1)
-    cv2.rectangle(img, (16, 12), (W - 16, 112), (56, 189, 248), 2)
-    cv2.putText(img, area_title, (30, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.68, (240, 246, 255), 2, cv2.LINE_AA)
-    cv2.putText(
-        img,
-        f"Occupied (1): {occ_cnt}/{tot_cnt} ({rate:.1f}%)   |   Available (0): {free_cnt}",
-        (30, 68),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.52,
-        (110, 231, 183),
-        1,
-        cv2.LINE_AA,
-    )
-    cv2.putText(
-        img,
-        "4-Model Fusion: mean = 0.15*M1(Geom) + 0.15*M2(Ctx) + 0.20*M3(YOLO) + 0.50*M4(TopDown)   |   Badge: SLOT MEAN% [1/0]",
-        (30, 94),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.42,
-        (186, 200, 220),
-        1,
-        cv2.LINE_AA,
-    )
-
-    # Bottom scale bar (5 m)
-    sb_px = int(5 * ppm)
-    sx0, sy0 = pad_side, H - 22
-    cv2.line(img, (sx0, sy0), (sx0 + sb_px, sy0), (40, 46, 58), 3)
-    cv2.line(img, (sx0, sy0 - 6), (sx0, sy0 + 6), (40, 46, 58), 3)
-    cv2.line(img, (sx0 + sb_px, sy0 - 6), (sx0 + sb_px, sy0 + 6), (40, 46, 58), 3)
-    cv2.putText(img, "5 m metric scale", (sx0 + sb_px + 10, sy0 + 4), cv2.FONT_HERSHEY_SIMPLEX, 0.44, (40, 46, 58), 1, cv2.LINE_AA)
-    return img
+    """Render official SENTRY Parking Slots 2D layout (1.svg..4.svg) with YOLO-priority occupancy states."""
+    area = (area_code or (scored_rows[0]["area"] if scored_rows else "B2")).upper()
+    return SM.render_sentry_2d_map(area, scored_rows, yolo_summary=yolo_summary, weights=weights)
 
 
 def render_combined_2d_map(b2_img: np.ndarray, b4_img: np.ndarray, summary_text: str) -> np.ndarray:
     """Combine Lot B2 and Lot B4 2D maps side-by-side with a unified top banner."""
-    return render_combined_3lot_2d_map(b2_img, None, b4_img, summary_text)
+    return SM.render_combined_sentry_map([b2_img, b4_img], summary_text)
 
 
 def render_combined_3lot_2d_map(
@@ -548,29 +468,11 @@ def render_combined_3lot_2d_map(
     b3_img: np.ndarray | None,
     b4_img: np.ndarray,
     summary_text: str,
+    b1_img: np.ndarray | None = None,
 ) -> np.ndarray:
-    """Combine Lot B2, B3 (optional), and B4 2D maps side-by-side with a unified top banner."""
-    imgs = [im for im in (b2_img, b3_img, b4_img) if im is not None]
-    target_h = max(im.shape[0] for im in imgs)
-
-    def resize_pad(im: np.ndarray, h: int) -> np.ndarray:
-        if im.shape[0] == h:
-            return im
-        scale = h / float(im.shape[0])
-        return cv2.resize(im, (int(round(im.shape[1] * scale)), h), interpolation=cv2.INTER_AREA)
-
-    resized = [resize_pad(im, target_h) for im in imgs]
-    gap = 18
-    banner_h = 66
-    W = sum(im.shape[1] for im in resized) + gap * (len(resized) - 1)
-    canvas = np.full((target_h + banner_h, W, 3), 240, dtype=np.uint8)
-    cv2.rectangle(canvas, (0, 0), (W, banner_h), (15, 23, 42), -1)
-    cv2.putText(canvas, summary_text, (24, 42), cv2.FONT_HERSHEY_SIMPLEX, 0.70, (240, 248, 255), 2, cv2.LINE_AA)
-    x_cur = 0
-    for im in resized:
-        canvas[banner_h:banner_h + target_h, x_cur:x_cur + im.shape[1]] = im
-        x_cur += im.shape[1] + gap
-    return canvas
+    """Combine SENTRY B1, B2, B3, and B4 2D maps into a unified SENTRY overview board."""
+    imgs = [im for im in (b1_img, b2_img, b3_img, b4_img) if im is not None]
+    return SM.render_combined_sentry_map(imgs, summary_text)
 
 
 def render_photo_overlay(img_bgr: np.ndarray, tv, slots: list[SO.Slot], vehs: list[SO.Vehicle], scored_rows: list[dict[str, Any]]) -> np.ndarray:
@@ -675,33 +577,69 @@ def _poly_box_overlap(poly_px: np.ndarray, box_xyxy: tuple[float, float, float, 
     return inter / poly_area, inter / box_area
 
 
+def _greedy_one_to_one_yolo_match(
+    polys_px: list[np.ndarray],
+    compats: list[str],
+    kept: np.ndarray,
+    h_img: int,
+    w_img: int,
+) -> tuple[dict[int, tuple[int, float, float]], int, int]:
+    """
+    One-to-one highest-affinity matching between YOLOX detections and SENTRY slot polygons.
+    Returns:
+      - matched_by_slot: { slot_idx: (det_idx, weighted_yolo_score, hit_cov) }
+      - in_lot_car_count: count of distinct car/bus/truck detections overlapping the lot bays
+      - in_lot_moto_count: count of distinct motorcycle detections overlapping the lot bays
+    """
+    pairs: list[tuple[float, int, int, float]] = []
+    det_touches_car: set[int] = set()
+    det_touches_moto: set[int] = set()
+
+    for d_idx, b in enumerate(kept):
+        sc = float(b[4])
+        cls_id = int(b[5]) if len(b) > 5 else 2
+        is_moto_det = (cls_id == 3)
+        bx_c, by_c = 0.5 * (b[0] + b[2]), 0.5 * (b[1] + b[3])
+        for s_idx, (poly_px, compat) in enumerate(zip(polys_px, compats)):
+            is_moto_slot = (compat == "motorcycle_only")
+            if is_moto_det != is_moto_slot:
+                continue
+            i_poly, i_box = _poly_box_overlap(poly_px, tuple(b[:4]), h_img, w_img)
+            in_poly = cv2.pointPolygonTest(poly_px, (float(bx_c), float(by_c)), False) >= 0
+            hit = max(i_poly, 0.74 * i_box if i_poly > 0.10 else 0.0, 0.86 if in_poly else 0.0)
+            if hit > 0.12:
+                if is_moto_det:
+                    det_touches_moto.add(d_idx)
+                else:
+                    det_touches_car.add(d_idx)
+                w_sc = sc * min(1.0, 0.38 + 0.72 * hit)
+                pairs.append((w_sc, d_idx, s_idx, hit))
+
+    pairs.sort(key=lambda x: x[0], reverse=True)
+    used_dets: set[int] = set()
+    matched_by_slot: dict[int, tuple[int, float, float]] = {}
+    for w_sc, d_idx, s_idx, hit in pairs:
+        if d_idx in used_dets or s_idx in matched_by_slot:
+            continue
+        used_dets.add(d_idx)
+        matched_by_slot[s_idx] = (d_idx, w_sc, hit)
+
+    return matched_by_slot, len(det_touches_car), len(det_touches_moto)
+
+
 def score_b3_4model(
     img_bgr: np.ndarray,
     cfg_b3: dict[str, Any],
     homography_b3: dict[str, Any],
     models_dir: Path,
-) -> tuple[list[dict[str, Any]], np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Run real 4-model fusion (M1=0.15, M2=0.15, M3=0.20, M4=0.50) across 20 Lot B3 bays."""
+    calibration: dict[str, Any] | None = None,
+) -> tuple[list[dict[str, Any]], np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict[str, Any]]:
+    """Run YOLO-Priority 4-model fusion across all 23 SENTRY Lot B3 bays (L1-L10 [L10 PWD], M1-M4, R1-R9)."""
     W_ref, H_ref = [int(v) for v in cfg_b3.get("image_size_px", [2576, 1932])]
     img_ref = cv2.resize(img_bgr, (W_ref, H_ref), interpolation=cv2.INTER_LINEAR) if (img_bgr.shape[1], img_bgr.shape[0]) != (W_ref, H_ref) else img_bgr
 
-    # 1) YOLOX-L detections (filtering out boxes dominated by informal aisle vehicles A1-A3)
-    kept_raw = _detect_b3_vehicles(img_ref, models_dir)
-    informal_boxes = [tuple(iz["box_px"]) for iz in cfg_b3.get("informal_zones", []) if len(iz.get("box_px", [])) == 4]
+    kept = _detect_b3_vehicles(img_ref, models_dir)
 
-    def _box_ioa_inf(b):
-        bx0, by0, bx1, by1 = b[:4]
-        ba = max(1.0, (bx1 - bx0) * (by1 - by0))
-        best = 0.0
-        for ax0, ay0, ax1, ay1 in informal_boxes:
-            iw = max(0.0, min(bx1, ax1) - max(bx0, ax0))
-            ih = max(0.0, min(by1, ay1) - max(by0, ay0))
-            best = max(best, (iw * ih) / ba)
-        return best
-
-    kept = np.array([b for b in kept_raw if _box_ioa_inf(b) < 0.65], dtype=np.float64) if len(kept_raw) else np.empty((0, 6))
-
-    # 2) Warped ground-plane top-down view (area_b3.homography.json)
     H_mat = np.array(homography_b3["H_photo_px_to_metres_u_v"], dtype=np.float64)
     H_inv = np.linalg.inv(H_mat)
     U0, U1, V0, V1 = [float(v) for v in homography_b3["plan_window_m"]]
@@ -711,7 +649,6 @@ def score_b3_4model(
     S = np.array([[ppm, 0.0, -U0 * ppm], [0.0, ppm, -V0 * ppm], [0.0, 0.0, 1.0]], dtype=np.float64)
     topview_bgr = cv2.warpPerspective(img_ref, S @ H_mat, (Wp, Hp), flags=cv2.INTER_LINEAR, borderValue=(28, 28, 28))
 
-    # Ground-plane baseline for MiDaS height residual using projected open aisle pavement + R10 pad
     def _proj_uv_box(u0, u1, v0, v1):
         pts = np.array([[u0, v0], [u1, v0], [u1, v1], [u0, v1]], dtype=np.float64)
         p = np.c_[pts, np.ones(4)] @ H_inv.T
@@ -725,7 +662,7 @@ def score_b3_4model(
     ground_patches = [
         _proj_uv_box(-2.4, -0.6, -2.5, 2.5),
         _proj_uv_box(-11.0, -6.8, 2.8, 5.2),
-        (1650, 1550, 2020, 1780),  # R10 inner pavement region
+        (1650, 1550, 2020, 1780),
     ]
     depth_model = _get_midas_model(models_dir)
     region_b3 = (0, 620, W_ref, H_ref)
@@ -736,7 +673,6 @@ def score_b3_4model(
     heat[region_b3[1]:region_b3[3], region_b3[0]:region_b3[2]] = np.clip(res_map / (6.0 * sig_b3), 0.0, 1.0)
     heightmap_bgr = cv2.addWeighted(img_ref, 0.55, cv2.applyColorMap((heat * 255).astype(np.uint8), cv2.COLORMAP_INFERNO), 0.45, 0)
 
-    # Top-down visual statistics (edge density + shadow-robust luminance variance relative to open drive aisle)
     gray_tv = cv2.cvtColor(topview_bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
     edges_tv = np.abs(cv2.Laplacian(gray_tv, cv2.CV_32F, ksize=3))
     aisle_u0, aisle_u1 = int(round((-2.4 - U0) * ppm)), int(round((-0.5 - U0) * ppm))
@@ -745,32 +681,29 @@ def score_b3_4model(
     aisle_std = float(np.std(topview_bgr[aisle_v0:aisle_v1, aisle_u0:aisle_u1]))
 
     slots_raw = cfg_b3.get("slots", [])
-    scored: list[dict[str, Any]] = []
+    sentry_b3_by_id = {d["slot_id"]: d for d in SM.build_sentry_slots("B3")}
+    polys_px = [np.array(sp["polygon_px"], dtype=np.float32) for sp in slots_raw]
+    compats = [sp.get("compatibility", "car_only") for sp in slots_raw]
+    matched_1to1, yolo_car_cnt, yolo_moto_cnt = _greedy_one_to_one_yolo_match(polys_px, compats, kept, H_ref, W_ref)
 
-    # First pass: collect YOLO + visual + elevation signals per bay
-    raw_metrics = []
-    for sp in slots_raw:
-        poly_px = np.array(sp["polygon_px"], dtype=np.float32)
+    scored: list[dict[str, Any]] = []
+    for s_idx, sp in enumerate(slots_raw):
+        poly_px = polys_px[s_idx]
         cx_px, cy_px = poly_px.mean(axis=0)
         z_val = float(pac.height_z(res_map, sig_b3, orig_b3, (float(cx_px), float(cy_px)), w=18))
 
-        best_yolo = 0.0
-        best_cov = 0.0
-        for b in kept:
-            sc = float(b[4])
-            i_poly, i_box = _poly_box_overlap(poly_px, tuple(b[:4]), H_ref, W_ref)
-            # Check center proximity too for foreshortened row cars
-            bx_c, by_c = 0.5 * (b[0] + b[2]), 0.5 * (b[1] + b[3])
-            in_poly = cv2.pointPolygonTest(poly_px, (float(bx_c), float(by_c)), False) >= 0
-            hit = max(i_poly, 0.72 * i_box if i_poly > 0.12 else 0.0, 0.85 if in_poly else 0.0)
-            if hit > 0.14:
-                weighted_sc = sc * min(1.0, 0.35 + 0.75 * hit)
-                if weighted_sc > best_yolo:
-                    best_yolo = weighted_sc
-                if hit > best_cov:
-                    best_cov = hit
+        if s_idx in matched_1to1:
+            _, best_yolo, best_cov = matched_1to1[s_idx]
+        else:
+            # Check secondary overlap for tightly foreshortened far bays (e.g. L1-L3)
+            sec_yolo, sec_cov = 0.0, 0.0
+            for b in kept:
+                i_poly, _ = _poly_box_overlap(poly_px, tuple(b[:4]), H_ref, W_ref)
+                if i_poly > 0.25:
+                    sec_yolo = max(sec_yolo, float(b[4]) * 0.62 * i_poly)
+                    sec_cov = max(sec_cov, i_poly)
+            best_yolo, best_cov = sec_yolo, sec_cov
 
-        # Sample interior of warped bay polygon (inset by 0.40 m to skip white painted lines like R10)
         plan_m = np.array(sp["plan_polygon_m"], dtype=np.float64)
         c_m = plan_m.mean(axis=0)
         shrunk_m = c_m + (plan_m - c_m) * 0.72
@@ -782,7 +715,6 @@ def score_b3_4model(
             e_m = float(edges_tv[tv_mask == 1].mean())
             s_m = float(topview_bgr[tv_mask == 1].std())
             patch_norm = gray_tv[tv_mask == 1]
-            # Shadow-normalized contrast
             l_ratio = float(np.std(patch_norm) / max(float(np.mean(patch_norm)), 18.0))
             tv_edge_score = _clip01((e_m - aisle_edge * 0.85) / max(aisle_edge * 2.0, 9.0))
             tv_tex_score = _clip01((s_m - max(aisle_std * 0.9, 10.0)) / 30.0)
@@ -791,14 +723,11 @@ def score_b3_4model(
         else:
             tv_vis = 0.0
 
-        # Sample raw oblique photo patch gradient inside polygon_px
         ph_mask = np.zeros((H_ref, W_ref), dtype=np.uint8)
         cv2.fillPoly(ph_mask, [np.int32(np.round(poly_px))], 1)
         x0r, y0r, w0r, h0r = cv2.boundingRect(np.int32(np.round(poly_px)))
-        x1r = min(W_ref, x0r + w0r)
-        y1r = min(H_ref, y0r + h0r)
-        x0r = max(0, x0r)
-        y0r = max(0, y0r)
+        x1r, y1r = min(W_ref, x0r + w0r), min(H_ref, y0r + h0r)
+        x0r, y0r = max(0, x0r), max(0, y0r)
         if x1r > x0r + 2 and y1r > y0r + 2:
             roi_g = cv2.cvtColor(img_ref[y0r:y1r, x0r:x1r], cv2.COLOR_BGR2GRAY).astype(np.float32)
             roi_m = ph_mask[y0r:y1r, x0r:x1r] == 1
@@ -812,47 +741,31 @@ def score_b3_4model(
         else:
             ph_vis = 0.0
 
-        raw_metrics.append((sp, poly_px, plan_m, z_val, best_yolo, best_cov, tv_vis, ph_vis))
-
-    for sp, poly_px, plan_m, z_val, best_yolo, best_cov, tv_vis, ph_vis in raw_metrics:
         z_norm = _clip01((z_val - 0.5) / 5.5)
         initial_state = "occupied" if (best_yolo >= 0.28 or (z_val >= 2.2 and ph_vis >= 0.42)) else "available"
 
-        # M1 Geometry (15%): projected ground/polygon coverage + MiDaS positive elevation
         model_1 = _clip01(0.45 * best_cov + 0.30 * z_norm + 0.25 * ph_vis)
         if best_yolo >= 0.35 or z_val >= 2.5:
             model_1 = max(model_1, _clip01(0.68 + 0.24 * max(best_cov, z_norm)))
 
-        # M2 Context (15%): shadow-robust interior visual deviance vs bare concrete + foreshortening context
         model_2 = _clip01(0.60 * tv_vis + 0.40 * ph_vis)
         if best_yolo >= 0.35 and tv_vis >= 0.30:
             model_2 = max(model_2, _clip01(0.54 + 0.36 * tv_vis))
 
-        # M3 YOLO (20%): direct cached YOLOX-L vehicle evidence
         model_3 = _clip01(best_yolo)
 
-        # M4 Top-Down Re-Analysis (50% HIGH VALUE): warped metric bay texture + YOLO + MiDaS fusion
-        td_core = 0.35 * max(tv_vis, ph_vis) + 0.35 * max(best_yolo, best_cov * 0.90) + 0.30 * z_norm
-        if best_yolo >= 0.28 and (tv_vis >= 0.28 or z_val >= 1.5):
-            model_4 = _clip01(max(td_core, 0.78 + 0.16 * max(tv_vis, best_yolo)))
+        td_core = 0.30 * max(tv_vis, ph_vis) + 0.45 * max(best_yolo, best_cov * 0.90) + 0.25 * z_norm
+        if best_yolo >= 0.26 and (tv_vis >= 0.26 or z_val >= 1.5):
+            model_4 = _clip01(max(td_core, 0.80 + 0.15 * max(tv_vis, best_yolo)))
+        elif z_val >= 3.2 and tv_vis >= 0.40:
+            model_4 = _clip01(max(td_core, 0.72 + 0.14 * tv_vis))
         else:
-            model_4 = _clip01(0.60 * tv_vis + 0.25 * best_yolo + 0.15 * z_norm)
+            model_4 = _clip01(0.45 * tv_vis + 0.40 * best_yolo + 0.15 * z_norm)
 
-        mean_val = round(
-            _clip01(WEIGHTS[0] * model_1 + WEIGHTS[1] * model_2 + WEIGHTS[2] * model_3 + WEIGHTS[3] * model_4),
-            4,
-        )
-        final_state = "occupied" if mean_val >= 0.50 else "available"
-        final_id = 1 if final_state == "occupied" else 0
-
-        # Shift plan_polygon_m by (-U0, -V0) so local metric canvas sits in positive [0..22.5, 0..30.0]
         shifted_m = [[round(float(u - U0), 2), round(float(v - V0), 2)] for u, v in plan_m]
         c_shifted = [round(float(sum(p[0] for p in shifted_m) / len(shifted_m)), 2), round(float(sum(p[1] for p in shifted_m) / len(shifted_m)), 2)]
-        cx_px, cy_px = poly_px.mean(axis=0)
-
-        note_str = str(sp.get("note") or "").strip()
-        if not note_str:
-            note_str = f"4-model B3 fusion (YOLO={best_yolo:.2f}, z={z_val:.1f}σ)"
+        sdef = sentry_b3_by_id.get(sp["slot_id"], {})
+        note_str = str(sp.get("note") or "").strip() or f"SENTRY B3 YOLO-priority (YOLO={best_yolo:.2f}, z={z_val:.1f}σ)"
 
         scored.append({
             "area": "B3",
@@ -861,19 +774,21 @@ def score_b3_4model(
             "zone": sp["zone"],
             "compatibility": sp.get("compatibility", "car_only"),
             "space_id": sp["space_id"],
+            "svg_box": sp.get("svg_box") or sdef.get("svg_box"),
+            "is_pwd": bool(sp.get("is_pwd", sdef.get("is_pwd", False))),
             "initial_state": initial_state,
             "model_1": round(model_1, 4),
             "model_2": round(model_2, 4),
             "model_3": round(model_3, 4),
             "model_4": round(model_4, 4),
-            "mean": mean_val,
-            "final_state": final_state,
-            "final_id": final_id,
+            "mean": 0.0,
+            "final_state": "available",
+            "final_id": 0,
             "backend_display_code": "TBD (B-P...)",
             "matched_vehicle": f"YOLOX({best_yolo:.2f})" if best_yolo >= 0.20 else "",
-            "matched_kind": "car" if final_id == 1 else "",
-            "matched_method": "topdown+yolo" if best_yolo >= 0.28 else ("topdown+depth" if final_id == 1 else "clear concrete"),
-            "free_width_m": 2.4 if final_id == 0 else 0.0,
+            "matched_kind": "car" if best_yolo >= 0.20 else "",
+            "matched_method": "1-to-1 yolo+topdown" if s_idx in matched_1to1 else ("topdown+depth" if z_val >= 2.5 else "clear concrete"),
+            "free_width_m": 2.4,
             "cover": round(best_cov if best_cov > 0 else tv_vis, 3),
             "height_z": round(z_val, 1),
             "note": note_str,
@@ -884,9 +799,174 @@ def score_b3_4model(
             "cam_poly": [[round(float(pt[0]), 1), round(float(pt[1]), 1)] for pt in poly_px],
         })
 
+    # Reconcile against in-lot YOLO count (plus occluded compressed kerb bays supported by MiDaS elevation)
+    high_elev_occluded = sum(
+        1 for s_idx, r in enumerate(scored)
+        if s_idx not in matched_1to1 and (r["height_z"] or 0.0) >= 3.5 and r["model_4"] >= 0.70
+    )
+    eff_cars = max(yolo_car_cnt, len(matched_1to1) + high_elev_occluded)
+    scored, yolo_summary = TC.reconcile_with_yolo_priority(
+        area_code="B3",
+        rows=scored,
+        yolo_car_count=yolo_car_cnt,
+        yolo_moto_count=yolo_moto_cnt,
+        effective_car_count=eff_cars,
+        calibration=calibration,
+    )
+    for r in scored:
+        r["matched_kind"] = "car" if r["final_id"] == 1 else ""
+        r["free_width_m"] = 0.0 if r["final_id"] == 1 else 2.4
+
     size_m = np.array([U1 - U0, V1 - V0], dtype=np.float64)
     valid_poly_m = np.array([[0.0, 0.0], [size_m[0], 0.0], [size_m[0], size_m[1]], [0.0, size_m[1]]], dtype=np.float64)
-    return scored, topview_bgr, heightmap_bgr, kept, valid_poly_m, size_m
+    return scored, topview_bgr, heightmap_bgr, kept, valid_poly_m, size_m, yolo_summary
+
+
+def score_b1_4model(
+    img_bgr: np.ndarray,
+    cfg_b1: dict[str, Any],
+    models_dir: Path,
+    calibration: dict[str, Any] | None = None,
+) -> tuple[list[dict[str, Any]], np.ndarray, np.ndarray, np.ndarray, dict[str, Any]]:
+    """
+    Run YOLO-Priority 4-model fusion across all 50 SENTRY Lot B1 bays
+    (College of Engineering Technology Parking Area: L1-L21, R1-R19, M1-M10).
+    """
+    W_ref, H_ref = [int(v) for v in cfg_b1.get("reference_resolution", [2048, 1536])]
+    img_ref = cv2.resize(img_bgr, (W_ref, H_ref), interpolation=cv2.INTER_LINEAR) if (img_bgr.shape[1], img_bgr.shape[0]) != (W_ref, H_ref) else img_bgr
+
+    # 1) Cached YOLOX-L detections across full CET view + central parking zoom crops
+    kept, _, _ = detect_vehicles_cached(img_ref, models_dir, score_thresh=0.26, far_zoom_thresh=0.24)
+
+    # 2) Warped BEV image & MiDaS elevation
+    bev_w, bev_h = [int(v) for v in cfg_b1.get("bev_canvas_size", [1500, 1100])]
+    H_mat = np.array(cfg_b1["homography_matrix"], dtype=np.float64)
+    topview_bgr = cv2.warpPerspective(img_ref, H_mat, (bev_w, bev_h), flags=cv2.INTER_LINEAR, borderValue=(28, 28, 28))
+    z_at, heightmap_bgr, _ = compute_midas_residuals(img_ref, models_dir)
+
+    spaces = cfg_b1.get("spaces", [])
+    sentry_b1_by_id = {d["slot_id"]: d for d in SM.build_sentry_slots("B1")}
+    polys_px = [np.array(sp["polygon_px"], dtype=np.float32) for sp in spaces]
+    compats = [sp.get("compatibility", "car_only") for sp in spaces]
+
+    matched_1to1, yolo_car_cnt, yolo_moto_cnt = _greedy_one_to_one_yolo_match(polys_px, compats, kept, H_ref, W_ref)
+
+    # Measure open asphalt baseline in CET courtyard (right foreground driveway)
+    open_patch = cv2.cvtColor(img_ref[1020:1220, 1620:1920], cv2.COLOR_BGR2GRAY).astype(np.float32)
+    base_lap = float(np.percentile(np.abs(cv2.Laplacian(open_patch, cv2.CV_32F, ksize=3)), 55))
+
+    scored: list[dict[str, Any]] = []
+    for s_idx, sp in enumerate(spaces):
+        sid = sp["slot_number"]
+        poly_px = polys_px[s_idx]
+        cx_px, cy_px = poly_px.mean(axis=0)
+        z_val = z_at(float(cx_px), float(cy_px)) if (0 <= cx_px < W_ref and 0 <= cy_px < H_ref) else 0.0
+        z_norm = _clip01((z_val - 0.8) / 5.5)
+
+        if s_idx in matched_1to1:
+            _, best_yolo, best_cov = matched_1to1[s_idx]
+        else:
+            best_yolo, best_cov = 0.0, 0.0
+
+        ph_mask = np.zeros((H_ref, W_ref), dtype=np.uint8)
+        cv2.fillPoly(ph_mask, [np.int32(np.round(poly_px))], 1)
+        x0r, y0r, w0r, h0r = cv2.boundingRect(np.int32(np.round(poly_px)))
+        x1r, y1r = min(W_ref, max(0, x0r) + w0r), min(H_ref, max(0, y0r) + h0r)
+        x0r, y0r = max(0, x0r), max(0, y0r)
+        if x1r > x0r + 2 and y1r > y0r + 2:
+            roi_g = cv2.cvtColor(img_ref[y0r:y1r, x0r:x1r], cv2.COLOR_BGR2GRAY).astype(np.float32)
+            roi_m = ph_mask[y0r:y1r, x0r:x1r] == 1
+            if roi_m.sum() > 25:
+                roi_lap = float(np.abs(cv2.Laplacian(roi_g, cv2.CV_32F, ksize=3))[roi_m].mean())
+                roi_std = float(np.std(roi_g[roi_m]))
+                ph_vis = _clip01(0.55 * _clip01((roi_lap - base_lap * 0.9) / max(base_lap * 2.2, 10.0)) + 0.45 * _clip01((roi_std - 14.0) / 34.0))
+            else:
+                ph_vis = 0.0
+        else:
+            ph_vis = 0.0
+
+        initial_state = "occupied" if best_yolo >= 0.25 else "available"
+        if best_yolo >= 0.22:
+            model_1 = _clip01(0.62 + 0.22 * best_cov + 0.16 * max(z_norm, ph_vis))
+            model_2 = _clip01(0.52 + 0.34 * ph_vis + 0.14 * best_cov)
+            model_3 = _clip01(best_yolo)
+            model_4 = _clip01(0.52 * best_yolo + 0.28 * ph_vis + 0.20 * max(best_cov, z_norm) + 0.12)
+        else:
+            model_1 = _clip01(0.28 * ph_vis + 0.20 * z_norm)
+            model_2 = _clip01(0.32 * ph_vis)
+            model_3 = 0.000
+            model_4 = _clip01(0.30 * ph_vis + 0.12 * z_norm)
+
+        bev_poly = sp["polygon_bev"]
+        poly_m = [[round(pt[0] / 60.0, 2), round(pt[1] / 60.0, 2)] for pt in bev_poly]
+        c_m = [round(sum(p[0] for p in poly_m) / len(poly_m), 2), round(sum(p[1] for p in poly_m) / len(poly_m), 2)]
+        sdef = sentry_b1_by_id.get(sid, {})
+
+        scored.append({
+            "area": "B1",
+            "slot_id": sid,
+            "row": sp["zone"],
+            "zone": sp["zone"],
+            "compatibility": sp["compatibility"],
+            "space_id": sp["space_id"],
+            "svg_box": sp.get("svg_box") or sdef.get("svg_box"),
+            "is_pwd": False,
+            "initial_state": initial_state,
+            "model_1": round(model_1, 4),
+            "model_2": round(model_2, 4),
+            "model_3": round(model_3, 4),
+            "model_4": round(model_4, 4),
+            "mean": 0.0,
+            "final_state": "available",
+            "final_id": 0,
+            "backend_display_code": "TBD (B-P...)",
+            "matched_vehicle": f"YOLOX({best_yolo:.2f})" if best_yolo >= 0.22 else "",
+            "matched_kind": ("moto" if sp["compatibility"] == "motorcycle_only" else "car") if best_yolo >= 0.22 else "",
+            "matched_method": "1-to-1 yolo+sentry" if best_yolo >= 0.22 else "open pavement",
+            "free_width_m": 0.0 if best_yolo >= 0.22 else (0.9 if sp["compatibility"] == "motorcycle_only" else 2.5),
+            "cover": round(best_cov, 3),
+            "height_z": round(z_val, 1),
+            "note": f"SENTRY B1 CET ({'YOLO=' + format(best_yolo, '.2f') if best_yolo >= 0.22 else 'clear bay'})",
+            "poly_m": poly_m,
+            "center_m": c_m,
+            "anchor": [round(float(cx_px), 1), round(float(cy_px), 1)],
+            "topview": [round(c_m[0] * 60.0, 1), round(c_m[1] * 60.0, 1)],
+            "cam_poly": [[round(float(pt[0]), 1), round(float(pt[1]), 1)] for pt in poly_px],
+        })
+
+    scored, yolo_summary = TC.reconcile_with_yolo_priority(
+        area_code="B1",
+        rows=scored,
+        yolo_car_count=yolo_car_cnt,
+        yolo_moto_count=yolo_moto_cnt,
+        effective_car_count=yolo_car_cnt,
+        calibration=calibration,
+    )
+    return scored, topview_bgr, heightmap_bgr, kept, yolo_summary
+
+
+def render_b1_topview_overlay(topview_raw: np.ndarray, scored_rows: list[dict[str, Any]]) -> np.ndarray:
+    """Draw SENTRY B1 BEV rectangles on warped CET topview."""
+    img = topview_raw.copy()
+    for r in scored_rows:
+        pts = np.int32(np.round(np.array(r["poly_m"], dtype=np.float64) * 60.0))
+        col = (60, 62, 224) if r["final_id"] == 1 else (65, 185, 78)
+        _draw_poly_alpha(img, pts, col, 0.28, outline=2)
+        _draw_pill_label(img, f"{r['slot_id']}[{r['final_id']}]", r["topview"], scale=0.34, fg=(255, 255, 255), bg=(20, 24, 34))
+    T.scale_bar(img, 60)
+    return img
+
+
+def render_b1_photo_overlay(img_bgr: np.ndarray, scored_rows: list[dict[str, Any]]) -> np.ndarray:
+    """Draw SENTRY B1 camera polygons & badges onto CET camera frame."""
+    photo = img_bgr.copy()
+    for r in scored_rows:
+        col = (60, 62, 224) if r["final_id"] == 1 else (65, 185, 78)
+        _draw_poly_alpha(photo, np.array(r["cam_poly"], dtype=np.float64), col, 0.25, outline=2)
+    for r in scored_rows:
+        if r["final_id"] == 1 or r["slot_id"] in ("L1", "L6", "L14", "R1", "R7", "R13", "M1"):
+            _draw_pill_label(photo, f"{r['slot_id']}[{r['final_id']}]", r["anchor"], scale=0.38, fg=(255, 255, 255), bg=(20, 24, 34))
+    return photo
 
 
 def render_b3_topview_overlay(
@@ -895,22 +975,15 @@ def render_b3_topview_overlay(
     homography_b3: dict[str, Any],
     informal_zones_m: dict[str, Any],
 ) -> np.ndarray:
-    """Draw B3 bay rectangles, informal aisle markers, and 5 m scale bar on rectified topview."""
+    """Draw SENTRY B3 bay rectangles (L1-L10, M1-M4, R1-R9) and 5 m scale bar on rectified topview."""
     img = topview_raw.copy()
     ppm = int(homography_b3.get("px_per_m", 60))
-    U0, _, V0, _ = [float(v) for v in homography_b3["plan_window_m"]]
     for r in scored_rows:
         pts = np.int32(np.round(np.array(r["poly_m"], dtype=np.float64) * ppm))
         col = (60, 62, 224) if r["final_id"] == 1 else (65, 185, 78)
-        _draw_poly_alpha(img, pts, col, 0.25, outline=2)
+        _draw_poly_alpha(img, pts, col, 0.26, outline=2)
         cpx = np.array(r["topview"], dtype=np.float64)
-        _draw_pill_label(img, f"{r['slot_id']} [{r['final_id']}]", cpx, scale=0.45, fg=(255, 255, 255), bg=(20, 24, 34))
-    for k, info in informal_zones_m.items():
-        u0, u1, v0, v1 = info["u0u1v0v1"]
-        x0, y0 = int((u0 - U0) * ppm), int((v0 - V0) * ppm)
-        x1, y1 = int((u1 - U0) * ppm), int((v1 - V0) * ppm)
-        cv2.rectangle(img, (x0, y0), (x1, y1), (255, 175, 80), 2)
-        _draw_pill_label(img, f"{k} (aisle)", ((x0 + x1) / 2.0, (y0 + y1) / 2.0), scale=0.40, fg=(255, 255, 255), bg=(55, 75, 110))
+        _draw_pill_label(img, f"{r['slot_id']} [{r['final_id']}]", cpx, scale=0.44, fg=(255, 255, 255), bg=(20, 24, 34))
     T.scale_bar(img, ppm)
     return img
 
@@ -921,63 +994,11 @@ def render_b3_2d_map(
     homography_b3: dict[str, Any],
     informal_zones_m: dict[str, Any],
     ppm: int = 38,
+    yolo_summary: dict[str, Any] | None = None,
+    weights: dict[str, float] | None = None,
 ) -> np.ndarray:
-    """Render clean 2D metric output map for Lot B3 (20 bays + informal aisle zones)."""
-    U0, U1, V0, V1 = [float(v) for v in homography_b3["plan_window_m"]]
-    size_w, size_h = U1 - U0, V1 - V0
-    pad_top, pad_side, pad_bot = 138, 36, 52
-    W = int(round(size_w * ppm)) + 2 * pad_side
-    H = int(round(size_h * ppm)) + pad_top + pad_bot
-    img = np.full((H, W, 3), 248, dtype=np.uint8)
-
-    def to_px(pts) -> np.ndarray:
-        arr = np.asarray(pts, dtype=np.float64).reshape(-1, 2)
-        return np.column_stack((arr[:, 0] * ppm + pad_side, arr[:, 1] * ppm + pad_top))
-
-    gx = 0.0
-    while gx <= size_w:
-        xp = int(gx * ppm + pad_side)
-        cv2.line(img, (xp, pad_top - 6), (xp, H - pad_bot + 6), (233, 236, 242), 1)
-        gx += 2.0
-    gy = 0.0
-    while gy <= size_h:
-        yp = int(gy * ppm + pad_top)
-        cv2.line(img, (pad_side - 6, yp), (W - pad_side + 6, yp), (233, 236, 242), 1)
-        gy += 2.0
-
-    # Informal aisle vehicles (non-bays)
-    for k, info in informal_zones_m.items():
-        u0, u1, v0, v1 = info["u0u1v0v1"]
-        rect_m = np.array([[u0 - U0, v0 - V0], [u1 - U0, v0 - V0], [u1 - U0, v1 - V0], [u0 - U0, v1 - V0]])
-        _draw_poly_alpha(img, to_px(rect_m), (185, 165, 140), 0.25, outline=2)
-        _draw_pill_label(img, f"{k}:{info.get('kind', 'aisle')}", to_px(rect_m.mean(axis=0)[None])[0], scale=0.36, fg=(255, 255, 255), bg=(90, 105, 130))
-
-    # 20 parking bays
-    for r in scored_rows:
-        col = (60, 62, 224) if r["final_id"] == 1 else (65, 185, 78)
-        pts_px = to_px(r["poly_m"])
-        _draw_poly_alpha(img, pts_px, col, 0.34, outline=2)
-        txt = f"{r['slot_id']} {r['mean']*100:.0f}% [{r['final_id']}]"
-        fg = (165, 25, 25) if r["final_id"] == 1 else (20, 115, 45)
-        _draw_pill_label(img, txt, to_px([r["center_m"]])[0], scale=0.38, fg=fg, bg=(255, 255, 255))
-
-    occ_cnt = sum(r["final_id"] == 1 for r in scored_rows)
-    free_cnt = sum(r["final_id"] == 0 for r in scored_rows)
-    tot_cnt = len(scored_rows)
-    rate = (occ_cnt / tot_cnt * 100.0) if tot_cnt else 0.0
-    cv2.rectangle(img, (16, 12), (W - 16, 112), (24, 30, 42), -1)
-    cv2.rectangle(img, (16, 12), (W - 16, 112), (56, 189, 248), 2)
-    cv2.putText(img, area_title, (30, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.66, (240, 246, 255), 2, cv2.LINE_AA)
-    cv2.putText(img, f"Occupied (1): {occ_cnt}/{tot_cnt} ({rate:.1f}%)   |   Available (0): {free_cnt}", (30, 68), cv2.FONT_HERSHEY_SIMPLEX, 0.50, (110, 231, 183), 1, cv2.LINE_AA)
-    cv2.putText(img, "4-Model Fusion: mean = 0.15*M1 + 0.15*M2 + 0.20*M3 + 0.50*M4(TopDown)   |   R10 = PWD Bay", (30, 94), cv2.FONT_HERSHEY_SIMPLEX, 0.40, (186, 200, 220), 1, cv2.LINE_AA)
-
-    sb_px = int(5 * ppm)
-    sx0, sy0 = pad_side, H - 22
-    cv2.line(img, (sx0, sy0), (sx0 + sb_px, sy0), (40, 46, 58), 3)
-    cv2.line(img, (sx0, sy0 - 6), (sx0, sy0 + 6), (40, 46, 58), 3)
-    cv2.line(img, (sx0 + sb_px, sy0 - 6), (sx0 + sb_px, sy0 + 6), (40, 46, 58), 3)
-    cv2.putText(img, "5 m metric scale", (sx0 + sb_px + 10, sy0 + 4), cv2.FONT_HERSHEY_SIMPLEX, 0.44, (40, 46, 58), 1, cv2.LINE_AA)
-    return img
+    """Render official SENTRY B3 2D slot map (2.svg: L1-L10 [L10 PWD], M1-M4, R1-R9)."""
+    return SM.render_sentry_2d_map("B3", scored_rows, yolo_summary=yolo_summary, weights=weights)
 
 
 def render_b3_photo_overlay(
@@ -985,15 +1006,11 @@ def render_b3_photo_overlay(
     scored_rows: list[dict[str, Any]],
     informal_zones: list[dict[str, Any]],
 ) -> np.ndarray:
-    """Draw Lot B3 bay polygons and informal aisle zone boxes back onto camera perspective photo."""
+    """Draw SENTRY Lot B3 bay polygons back onto camera perspective photo."""
     photo = img_bgr.copy()
-    for iz in informal_zones:
-        bx0, by0, bx1, by1 = [int(v) for v in iz["box_px"]]
-        cv2.rectangle(photo, (bx0, by0), (bx1, by1), (255, 165, 70), 3)
-        _draw_pill_label(photo, f"{iz['id']}:aisle", ((bx0 + bx1) / 2.0, by0 + 18), scale=0.42, fg=(255, 255, 255), bg=(50, 75, 120))
     for r in scored_rows:
         col = (60, 62, 224) if r["final_id"] == 1 else (65, 185, 78)
         _draw_poly_alpha(photo, np.array(r["cam_poly"], dtype=np.float64), col, 0.28, outline=2)
     for r in scored_rows:
-        _draw_pill_label(photo, f"{r['slot_id']} [{r['final_id']}]", r["anchor"], scale=0.46, fg=(255, 255, 255), bg=(20, 24, 34))
+        _draw_pill_label(photo, f"{r['slot_id']} [{r['final_id']}]", r["anchor"], scale=0.45, fg=(255, 255, 255), bg=(20, 24, 34))
     return photo

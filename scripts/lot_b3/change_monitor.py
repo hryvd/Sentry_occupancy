@@ -55,8 +55,15 @@ class Monitor:
     def __init__(self, cfg, polygons, inference, emit, clock=time.monotonic, **over):
         self.p = {**DEFAULTS, **over}
         self.cfg, self.inference, self.emit, self.clock = cfg, inference, emit, clock
-        self.slots = [s for s in cfg["slots"] if s.get("visibility", "full") == "full"]
-        self.boot_id, self.seq = str(uuid.uuid4()), 0
+        raw_slots = cfg.get("slots") or [
+            {"slot_id": sp.get("slot_number", sp["space_id"]), **sp}
+            for sp in cfg.get("spaces", [])
+        ]
+        self._all_slots = raw_slots
+        self.slots = [s for s in raw_slots if s.get("visibility", "full") == "full"]
+        self.osd_mask_boxes = cfg.get("osd_mask_boxes", [])
+        self.vegetation_ignore_polygons = cfg.get("vegetation_ignore_polygons", [])
+        self.boot_id, self.seq, self.hb_seq = str(uuid.uuid4()), 0, 0
         self.ref = None                 # reference thumbnails per slot
         self.streak = {s["slot_id"]: 0 for s in self.slots}
         self.mode, self.stable = "QUIET", 0
@@ -69,14 +76,23 @@ class Monitor:
     # ---- helpers -------------------------------------------------------------------------------
     def thumbs(self, frame):
         g = cv2.GaussianBlur(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), (5, 5), 0)
+        H, W = g.shape
+        ignore_mask = np.full((H, W), 255, dtype=np.uint8)
+        for obx in self.osd_mask_boxes:
+            bx0, by0, bx1, by1 = [int(round(float(v))) for v in obx["bbox_px"]]
+            ignore_mask[max(0, by0):min(H, by1), max(0, bx0):min(W, bx1)] = 0
+        for vpoly in self.vegetation_ignore_polygons:
+            vpts = vpoly.get("polygon_px", []) if isinstance(vpoly, dict) else vpoly
+            if len(vpts) >= 3:
+                cv2.fillPoly(ignore_mask, [np.array(vpts, np.int32)], 0)
         out = {}
         for s in self.slots:
             pts = np.array(s["polygon_px"], np.int32)
             x, y, w, h = cv2.boundingRect(pts)
-            H, W = g.shape
             x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + w, W), min(y + h, H)   # polygon may leave the frame
             m = np.zeros(g.shape, np.uint8)
             cv2.fillPoly(m, [pts], 255)
+            m = cv2.bitwise_and(m, ignore_mask)
             roi = cv2.bitwise_and(g, g, mask=m)[y0:y1, x0:x1]
             mk = m[y0:y1, x0:x1]
             if roi.size == 0:
@@ -92,22 +108,29 @@ class Monitor:
                 "producer_id": self.cfg["producer_id"], "correlation_id": None, "data": data}
 
     def heartbeat(self):
-        self.emit(self.envelope("device_heartbeat", {"boot_id": self.boot_id, "camera_id": self.cfg["camera_id"],
-                                                     "mode": self.mode}))
+        self.hb_seq += 1
+        self.emit(self.envelope("device_heartbeat", {
+            "boot_id": self.boot_id,
+            "lot_code": self.cfg["lot_code"],
+            "sequence_number": self.hb_seq,
+            "camera_id": self.cfg["camera_id"],
+            "mode": self.mode,
+        }))
 
     def full_update(self, frame, reason):
         """Run heavy fusion and POST every slot. inference(frame) -> {slot_id: (state, confidence)}."""
         res = self.inference(frame)
         changed = res != self.last_state
         self.last_state = res
-        for s in self.cfg["slots"]:
+        for s in self._all_slots:
             st, conf = res.get(s["slot_id"], ("unknown", None))
             if st == "unknown":
                 conf = None
             self.emit(self.envelope("occupancy_observation", {
                 "lot_code": self.cfg["lot_code"], "space_id": s["space_id"], "physical_status": st,
                 "confidence": conf, "boot_id": self.boot_id, "sequence_number": self.seq + 1,
-                "calibration_version": self.cfg["calibration_version"], "model_version": "sentry-4model-b2-b4-v1",
+                "calibration_version": self.cfg["calibration_version"],
+                "model_version": self.cfg.get("model_version", "sentry-4model-b2-b4-v1"),
                 "reason": reason}))
         return changed
 
@@ -159,11 +182,12 @@ class Monitor:
                     self.mode = "QUIET"
 
     def full_update_unknown(self):
-        for s in self.cfg["slots"]:
+        for s in self._all_slots:
             self.emit(self.envelope("occupancy_observation", {
                 "lot_code": self.cfg["lot_code"], "space_id": s["space_id"], "physical_status": "unknown",
                 "confidence": None, "boot_id": self.boot_id, "sequence_number": self.seq + 1,
-                "calibration_version": self.cfg["calibration_version"], "model_version": "sentry-4model-b2-b4-v1",
+                "calibration_version": self.cfg["calibration_version"],
+                "model_version": self.cfg.get("model_version", "sentry-4model-b2-b4-v1"),
                 "reason": "stale_frame"}))
         self.last_state = {}
 
@@ -219,6 +243,8 @@ def selftest(root):
     run(300, lambda _: base)                                           # 5 quiet min
     quiet = ev[mark:]
     assert all(e["event_type"] == "device_heartbeat" for e in quiet), "QUIET must emit heartbeats only"
+    assert all(e["data"].get("lot_code") == "B3" and isinstance(e["data"].get("sequence_number"), int) for e in quiet), \
+        "heartbeats must carry lot_code='B3' and integer sequence_number"
     hb = len(quiet)
     assert 4 <= hb <= 6, f"expected ~5 heartbeats in 5 quiet minutes, got {hb}"
     mark = len(ev)
